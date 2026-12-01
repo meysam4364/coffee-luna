@@ -1,0 +1,24 @@
+{
+  "name": "@atlas-shop/eslint-config",
+  "version": "0.2.0",
+  "description": "Shared ESLint config for offee Luna",
+  "license": "MIT",
+  "author": "فروشگاه اطلس",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/meysam4364/coffee-luna.git",
+    "directory": "packages/eslint-config"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint-plugin-import": "^2.31.0"
+  },
+  "peerDependencies": {
+    "eslint": "^8.0.0 || ^9.0.0"
+  }
+}

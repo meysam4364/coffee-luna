@@ -1,0 +1,2 @@
+ALTER TABLE "OrderItem"
+ADD COLUMN "basePrice" DECIMAL(12, 0);

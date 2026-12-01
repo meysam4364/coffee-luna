@@ -1,0 +1,75 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+build/
+.next/
+.turbo/
+out/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.idea/
+.vscode/
+
+# Prisma / Database
+*.db
+*.db-journal
+
+# Coverage
+coverage/
+
+# Uploads
+uploads/
+
+# TypeScript
+*.tsbuildinfo
+
+# Next.js
+apps/*/next-env.d.ts
+
+# Internal / AI instructions
+AGENTS.md
+AUDIT_CHECKLIST.md
+AUDIT_REPORT.md
+
+# Secrets and environment files
+.env*
+!.env.example
+!**/.env.example
+
+# Database backups
+*.dump
+atlas_shop_backup*
+*.bak
+*.backup*
+*.review-backup
+*.customer-club-backup
+
+# Temporary files
+*.tmp
+*.temp
+*.orig
+*.rej
+*.old
+
+# Temporary diagnostic scripts
+proxy-8585.js
+check-*.cjs
+worker-sms-test.cjs

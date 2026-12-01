@@ -1,0 +1,2 @@
+ALTER TABLE "Order"
+ADD COLUMN "stockDeductedAt" TIMESTAMPTZ(6);

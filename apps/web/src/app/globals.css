@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@import "@fortawesome/fontawesome-svg-core/styles.css";
+
+/* Vazir Font - Local Files */
+@font-face {
+  font-family: "Vazir";
+  src: url("/fonts/Vazir.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazir";
+  src: url("/fonts/Vazir-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazir";
+  src: url("/fonts/Vazir-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Theme Variables */
+:root {
+  --dk-primary: #ef4056;
+  --dk-primary-dark: #d8364a;
+  --dk-secondary: #19bfd3;
+  --dk-bg: #f5f5f5;
+  --dk-card: #ffffff;
+  --dk-text: #3f3f3f;
+  --dk-text-light: #81858b;
+  --dk-border: #e0e0e6;
+  --dk-amazing: #e53e3e;
+  --dk-gold: #f9a825;
+}
+
+/* Global Styles */
+html {
+  font-family: "Vazir", Tahoma, sans-serif;
+}
+
+
+
+
+body {
+  font-family: "Vazir", Tahoma, sans-serif;
+  background: var(--dk-bg);
+  color: var(--dk-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Container */
+.dk-container {
+  max-width: 1336px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Cards */
+.dk-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--dk-border);
+  transition: box-shadow 0.2s;
+}
+
+.dk-card:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Primary Button */
+.dk-btn-primary {
+  background: var(--dk-primary);
+  color: white;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.dk-btn-primary:hover {
+  background: var(--dk-primary-dark);
+}
+
+/* Badges */
+.dk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--dk-primary);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.dk-badge-amazing {
+  background: var(--dk-amazing);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Prices */
+.dk-price {
+  font-weight: 700;
+  color: var(--dk-text);
+  letter-spacing: -0.3px;
+}
+
+.dk-price-old {
+  color: var(--dk-text-light);
+  text-decoration: line-through;
+  font-size: 13px;
+}
+
+.dk-rating {
+  color: var(--dk-gold);
+  font-size: 13px;
+}
+
+/* Form Controls */
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* Selection */
+::selection {
+  background: var(--dk-primary);
+  color: white;
+}
+
+/* Hide Scrollbar */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Support Chat - Chrome 109 Compatibility */
+
+.support-chat-gradient {
+  background: linear-gradient(
+    135deg,
+    #f43f5e 0%,
+    #e11d48 50%,
+    #dc2626 100%
+  );
+}
+
+.support-chat-header-gradient {
+  background: linear-gradient(
+    270deg,
+    #e11d48 0%,
+    #e11d48 50%,
+    #ef4444 100%
+  );
+}
+
+.support-chat-shadow {
+  box-shadow: 0 8px 30px rgba(190, 55, 90, 0.38);
+}
+
+.support-chat-shadow:hover {
+  box-shadow: 0 12px 35px rgba(190, 55, 90, 0.48);
+}

@@ -1,0 +1,5 @@
+ALTER TABLE "Payment"
+ADD COLUMN "attemptNumber" INTEGER NOT NULL DEFAULT 1;
+
+ALTER TABLE "Payment"
+ADD COLUMN "expiresAt" TIMESTAMPTZ(6);
