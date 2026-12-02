@@ -89,6 +89,22 @@ export class CategoriesService {
     });
   }
 
+  async findAllForAdmin() {
+    return this.prisma.category.findMany({
+      include: {
+        _count: {
+          select: {
+            products: true,
+            children: true,
+          },
+        },
+      },
+      orderBy: {
+        sortOrder: "asc",
+      },
+    });
+  }
+
   async findTree() {
     const categories = await this.findAll();
 

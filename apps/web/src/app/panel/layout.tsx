@@ -15,7 +15,7 @@ const sidebarItems = [
   { label: "دیدگاه‌ها", href: "/panel/reviews", icon: "tabler:message-star" },
   { label: "آدرس‌ها", href: "/panel/addresses", icon: "tabler:map-pin" },
   { label: "اطلاعات حساب", href: "/panel/profile", icon: "tabler:user" },
-  { label: "امنیت", href: "/panel/security", icon: "tabler:shield-lock" },
+
   { label: "تیکت‌ها", href: "/panel/tickets", icon: "tabler:headset" },
   {
     label: "پنل فروشندگی",
@@ -255,12 +255,12 @@ useEffect(() => {
                 color: "var(--dk-primary, #ef4056)",
               }}
             >
-              {(user?.name || "ک").trim().charAt(0) || "ک"}
+              {(user?.name || user?.family || "ک").trim().charAt(0) || "ک"}
             </div>
 
             <div className="min-w-0 flex-1">
               <p className="font-bold text-sm text-gray-800 truncate">
-                {user?.name || "کاربر"}
+                {[user?.name, user?.family].filter(Boolean).join(" ") || "کاربر"}
               </p>
 
               <p
@@ -425,17 +425,13 @@ useEffect(() => {
             </div>
 
             {/* لینک فروشگاه */}
-            <Link
-              href="/"
-              aria-label="بازگشت به فروشگاه"
-              title="بازگشت به فروشگاه"
-              className="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl text-gray-500 hover:bg-gray-50 hover:text-rose-500 transition"
-            >
-              <Icon
-                icon="tabler:external-link"
-                className="w-5 h-5"
-              />
-            </Link>
+<Link
+  href="/"
+  className="shrink-0 flex items-center justify-center gap-2 px-3 h-10 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-rose-500 transition"
+>
+  <Icon icon="tabler:external-link" className="w-5 h-5" />
+  <span className="whitespace-nowrap">بازگشت به سایت</span>
+</Link>
           </div>
         </header>
 

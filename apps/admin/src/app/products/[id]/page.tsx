@@ -350,7 +350,7 @@ export default function EditProductPage() {
 
       try {
         const [cats, brds, product] = await Promise.all([
-          api.get<Category[]>("/categories"),
+          api.get<Category[]>("/categories/admin/all"),
           api.get<Brand[]>("/brands"),
           api.get<any>(`/products/${id}`),
         ]);
@@ -762,6 +762,8 @@ export default function EditProductPage() {
         shortDescription: form.shortDescription || undefined,
         description: form.description || undefined,
         price: Number.parseFloat(form.price) || 0,
+        accountingPrice: Number.parseFloat(form.price) || 0,
+        accountingTaxPercent: 0,
         salePrice: form.salePrice ? Number.parseFloat(form.salePrice) : null,
         discountPercent: form.discountPercent
           ? Number.parseFloat(form.discountPercent)

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api } from "@/lib/api";
@@ -35,7 +35,7 @@ type AudiencePreview = {
   campaignId: number;
   audienceType: string;
   total: number;
-  preview: Array<{ id: number; name?: string | null; phone?: string | null }>;
+  preview: Array<{ id: number; name?: string | null; phone?: string | null ; family?: string | null }>;
   sendsSms: boolean;
 };
 
@@ -95,6 +95,9 @@ function ruleTypeLabel(type: string) {
 }
 
 export default function CustomerClubPage() {
+  const [showCampaigns, setShowCampaigns] = useState(false);
+  const [showRules, setShowRules] = useState(false);
+  const [showTestSms, setShowTestSms] = useState(false);
   const [health, setHealth] = useState<Health | null>(null);
   const [rules, setRules] = useState<Rule[]>([]);
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
@@ -129,6 +132,8 @@ const [couponExpiryDays, setCouponExpiryDays] = useState("0");
     useState<AudiencePreview | null>(null);
 
   const [queueResult, setQueueResult] = useState<QueuePreview | null>(null);
+  const [testPhone, setTestPhone] = useState("");
+  const [testMessage, setTestMessage] = useState("");
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -160,7 +165,7 @@ const [couponExpiryDays, setCouponExpiryDays] = useState("0");
     setBusy(true);
     setError("");
     setNotice("");
-    
+
     try {
       const body: Record<string, unknown> = {
         type: ruleType,
@@ -277,7 +282,7 @@ body.couponExpiryDays = Number(couponExpiryDays);
     }
   }
 
-  
+
 async function sendCampaign(campaign: Campaign) {
   if (campaign.status !== "DRAFT") {
     setError("فقط کمپین پیش‌نویس قابل ارسال است.");
@@ -367,6 +372,38 @@ async function sendCampaign(campaign: Campaign) {
       setBusy(false);
     }
   }
+
+  async function sendTestSms(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+
+  const confirmed = window.confirm(
+    `پیامک آزمایشی واقعاً برای شماره ${testPhone} ارسال شود؟`,
+  );
+
+  if (!confirmed) return;
+
+  setBusy(true);
+  setError("");
+  setNotice("");
+
+  try {
+    const result = await api.post<{
+      accepted: boolean;
+      provider: string;
+    }>("/admin/customer-club/sms-test", {
+      phone: testPhone.trim(),
+      message: testMessage.trim(),
+    });
+
+    setNotice(
+      `درخواست ارسال پیامک ثبت شد. سرویس ارسال: ${result.provider}`,
+    );
+  } catch (err) {
+    setError(errorMessage(err));
+  } finally {
+    setBusy(false);
+  }
+}
 
 return (
   <main
@@ -497,24 +534,112 @@ return (
       </div>
     ) : (
       <>
-        {/* Rules */}
-        <section className={panelClass}>
-          <div className="border-b border-slate-100 bg-gradient-to-l from-blue-50/70 to-white p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-lg font-bold text-slate-800">
-                  قوانین باشگاه
-                </h2>
-                <p className="mt-1 text-sm text-slate-500">
-                  مدیریت قوانین بازگشت مشتری و سبد خرید رهاشده
-                </p>
-              </div>
 
-              <span className="rounded-lg bg-blue-100 px-3 py-1.5 text-xs font-semibold text-blue-700">
-                {rules.length} قانون
-              </span>
-            </div>
-          </div>
+
+{/* Test SMS */}
+<section className={panelClass}>
+  <button
+    type="button"
+    onClick={() => setShowTestSms((prev) => !prev)}
+    className="flex w-full items-center justify-between text-right"
+  >
+    <div>
+      <h2 className="text-lg font-bold text-slate-800">
+        ارسال پیامک آزمایشی
+      </h2>
+      <p className="mt-1 text-sm text-slate-500">
+        ارسال مستقیم پیامک بدون ایجاد کمپین یا رکورد صف
+      </p>
+    </div>
+
+    <span className="text-xl text-slate-500">
+      {showTestSms ? "−" : "+"}
+    </span>
+  </button>
+
+  {showTestSms && (
+    <form
+      onSubmit={sendTestSms}
+      className="mt-5 grid gap-4 border-t border-slate-100 pt-5"
+    >
+      <label className="space-y-2 text-sm">
+        <span className="font-medium text-slate-700">
+          شماره موبایل
+        </span>
+        <input
+          className={inputClass}
+          type="tel"
+          dir="ltr"
+          required
+          maxLength={16}
+          pattern="\+?[0-9]{8,15}"
+          value={testPhone}
+          onChange={(e) => setTestPhone(e.target.value)}
+          placeholder="+989121234567"
+        />
+      </label>
+
+      <label className="space-y-2 text-sm">
+        <span className="font-medium text-slate-700">
+          متن پیامک
+        </span>
+        <textarea
+          className={inputClass}
+          rows={4}
+          required
+          maxLength={1000}
+          value={testMessage}
+          onChange={(e) => setTestMessage(e.target.value)}
+          placeholder="متن پیام آزمایشی را وارد کن..."
+        />
+        <span className="text-xs text-slate-400">
+          حداکثر ۱۰۰۰ کاراکتر
+        </span>
+      </label>
+
+      <div>
+        <button
+          type="submit"
+          disabled={busy || !testPhone.trim() || !testMessage.trim()}
+          className={buttonClass}
+        >
+          {busy ? "در حال ارسال..." : "ارسال پیامک آزمایشی"}
+        </button>
+      </div>
+    </form>
+  )}
+</section>
+
+
+        {/* Rules */}
+<section className={panelClass}>
+  <button
+    type="button"
+    onClick={() => setShowRules((prev) => !prev)}
+    className="flex w-full items-center justify-between p-5 text-right"
+  >
+    <div>
+      <h2 className="text-lg font-bold text-slate-800">
+        قوانین باشگاه
+      </h2>
+      <p className="mt-1 text-sm text-slate-500">
+        مدیریت قوانین بازگشت مشتری و سبد خرید رهاشده
+      </p>
+    </div>
+
+    <div className="flex items-center gap-3">
+      <span className="rounded-lg bg-blue-100 px-3 py-1.5 text-xs font-semibold text-blue-700">
+        {rules.length} قانون
+      </span>
+      <span className="text-xl text-slate-500">
+        {showRules ? "−" : "+"}
+      </span>
+    </div>
+  </button>
+
+  {showRules && (
+    <>
+
 
           {/* Rules List */}
           <div className="p-4 md:p-5">
@@ -648,7 +773,7 @@ return (
                   placeholder="متن پیام خود را بنویس..."
                 />
                 <span className="block text-xs text-slate-400">
-                  نام مشتری: {"{{name}}"} · کد تخفیف: {"{{couponCode}}"}
+                 نام مشتری: {"{{name}}"} · نام خانوادگی: {"{{family}}"} · کد تخفیف: {"{{couponCode}}"}
                 </span>
               </label>
 
@@ -771,18 +896,39 @@ return (
               </div>
             </form>
           </div>
-        </section>
+            </>
+  )}
+</section>
 
         {/* Campaigns */}
-        <section className={panelClass}>
-          <div className="border-b border-slate-100 bg-gradient-to-l from-violet-50/70 to-white p-5">
-            <h2 className="text-lg font-bold text-slate-800">
-              کمپین‌های مشتریان
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              ساخت کمپین و انتخاب گروه هدف برای ارسال پیام
-            </p>
-          </div>
+<section className={panelClass}>
+  <button
+    type="button"
+    onClick={() => setShowCampaigns((prev) => !prev)}
+    className="flex w-full items-center justify-between border-b border-slate-100 bg-gradient-to-l from-violet-50/70 to-white p-5 text-right"
+  >
+    <div>
+      <h2 className="text-lg font-bold text-slate-800">
+        کمپین‌های مشتریان
+      </h2>
+      <p className="mt-1 text-sm text-slate-500">
+        ساخت کمپین و انتخاب گروه هدف برای ارسال پیام
+      </p>
+    </div>
+
+    <div className="flex items-center gap-3">
+      <span className="rounded-lg bg-violet-100 px-3 py-1.5 text-xs font-semibold text-violet-700">
+        {campaigns.length} کمپین
+      </span>
+      <span className="text-xl text-slate-500">
+        {showCampaigns ? "−" : "+"}
+      </span>
+    </div>
+  </button>
+
+  {showCampaigns && (
+    <>
+
 
           {/* Campaign List */}
           <div className="space-y-3 p-4 md:p-5">
@@ -867,7 +1013,7 @@ return (
                   <thead className="bg-blue-50 text-slate-600">
                     <tr>
                       <th className="p-3">شناسه</th>
-                      <th className="p-3">نام</th>
+                      <th className="p-3">نام و نام خانوادگی</th>
                       <th className="p-3">شماره تماس</th>
                     </tr>
                   </thead>
@@ -878,7 +1024,9 @@ return (
                         className="border-t border-slate-100"
                       >
                         <td className="p-3">{user.id}</td>
-                        <td className="p-3">{user.name || "—"}</td>
+                        <td className="p-3">
+  {[user.name, user.family].filter(Boolean).join(" ") || "—"}
+</td>
                         <td className="p-3">{user.phone || "—"}</td>
                       </tr>
                     ))}
@@ -980,7 +1128,7 @@ return (
                   placeholder="متن پیام کمپین را وارد کن..."
                 />
                 <span className="block text-xs text-slate-400">
-                  ساخت کمپین به‌تنهایی پیامکی ارسال نمی‌کند.
+                 نام مشتری: {"{{name}}"} · نام خانوادگی: {"{{family}}"} ·
                 </span>
               </label>
 
@@ -995,9 +1143,11 @@ return (
               </div>
             </form>
           </div>
-        </section>
+            </>
+  )}
+</section>
 
-       
+
       </>
     )}
   </main>

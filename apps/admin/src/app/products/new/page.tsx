@@ -67,6 +67,8 @@ const initialForm = {
   shortDescription: "",
   description: "",
   price: "",
+  accountingPrice:"",
+  accountingTaxPercent: "0",
   salePrice: "",
   discountPercent: "",
   discountStartAt: "",
@@ -78,7 +80,7 @@ const initialForm = {
   categoryId: "",
   sku: "",
   barcode: "",
-  status: "in_stock",
+  status: "IN_STOCK",
   brandId: "",
   weight: "",
   length: "",
@@ -86,7 +88,7 @@ const initialForm = {
   height: "",
   videoUrl: "",
   tags: "",
-  publishStatus: "published",
+  publishStatus: "PUBLISHED",
   relatedProductIds: "",
   trackVariantStock: false,
   metaTitle: "",
@@ -216,7 +218,7 @@ export default function NewProductPage() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      api.get<Category[]>("/categories"),
+      api.get<Category[]>("/categories/admin/all"),
       api.get<Brand[]>("/brands"),
     ])
       .then(([cats, brds]) => {
@@ -440,6 +442,8 @@ export default function NewProductPage() {
         ...form,
         slug: form.slug.trim() || slugify(form.title),
         price: Number(form.price),
+        accountingPrice:Number(form.price),
+        accountingTaxPercent: 0,
         salePrice: toNumberOrNull(form.salePrice),
         discountPercent: toNumberOrNull(form.discountPercent),
         discountStartAt: form.discountStartAt || null,
@@ -468,7 +472,7 @@ export default function NewProductPage() {
         length: toNumberOrNull(form.length),
         width: toNumberOrNull(form.width),
         height: toNumberOrNull(form.height),
-        images: JSON.stringify(images),
+        images: images.filter((image) => image.url),
         tags: form.tags || null,
         specifications: specifications.filter(
           (item) => item.name.trim() && item.value.trim(),

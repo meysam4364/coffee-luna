@@ -13,6 +13,7 @@ interface User {
   email: string;
   role: string;
   phone: string | null;
+  family: string | null;
   createdAt: string;
   _count: { orders: number; reviews: number };
 }
@@ -323,15 +324,15 @@ export default function UsersPage() {
                       <td>
                         <div className="flex items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 font-bold text-indigo-600">
-                            {getInitial(user.name)}
+                            {getInitial(user.name + user.family)}
                           </div>
                           <div className="min-w-0">
-                            <p
-                              className="font-semibold"
-                              style={{ color: "var(--v-text)" }}
-                            >
-                              {user.name || "بدون نام"}
-                            </p>
+                           <p
+  className="font-semibold"
+  style={{ color: "var(--v-text)" }}
+>
+  {[user.name, user.family].filter(Boolean).join(" ") || "بدون نام"}
+</p>
                             <p
                               className="mt-0.5 text-xs"
                               style={{ color: "var(--v-text-secondary)" }}

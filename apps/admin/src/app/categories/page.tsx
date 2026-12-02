@@ -100,7 +100,7 @@ export default function CategoriesPage() {
     setError("");
 
     try {
-      const response = await api.get<any>("/categories");
+      const response = await api.get<any>("/categories/admin/all");
       const data = Array.isArray(response)
         ? response
         : response?.data?.data ??

@@ -569,7 +569,7 @@ if (walletAmount >= total) {
         skip,
         take: limit,
         include: {
-          user: { select: { id: true, name: true, email: true } },
+          user: { select: { id: true, name: true, email: true, family: true } },
           items: {
             include: {
               product: { select: { id: true, title: true, slug: true } },
@@ -595,7 +595,7 @@ if (walletAmount >= total) {
     const order = await this.prisma.order.findUnique({
       where: { id },
       include: {
-        user: { select: { id: true, name: true, email: true, phone: true } },
+        user: { select: { id: true, name: true, email: true, phone: true, family:true } },
         items: {
           include: {
             product: true,

@@ -31,6 +31,15 @@ export class CategoriesController {
     return this.categoriesService.findAll();
   }
 
+  @Get("admin/all")
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles("SUPER_ADMIN", "ADMIN")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List all categories for admin" })
+  async findAllForAdmin() {
+    return this.categoriesService.findAllForAdmin();
+  }
+
   @Get(":id")
   @ApiOperation({ summary: "Get category by ID" })
   async findOne(@Param("id") id: string) {

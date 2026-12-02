@@ -146,7 +146,7 @@ async enqueueCampaign(campaignId: number) {
 
     const users = await tx.user.findMany({
       where,
-      select: { id: true, name: true, phone: true },
+      select: { id: true, name: true, phone: true, family: true },
       orderBy: { id: "asc" },
     });
 
@@ -179,10 +179,9 @@ async enqueueCampaign(campaignId: number) {
         campaignId,
         userId: user.id,
         phone: user.phone!,
-        message: campaign.messageTemplate.replace(
-          /{{\s*name\s*}}/g,
-          user.name,
-        ),
+        message: campaign.messageTemplate
+          .replace(/{{\s*name\s*}}/g, user.name)
+          .replace(/{{\s*family\s*}}/gi, user.family ?? ""),
         scheduledAt: new Date(),
       })),
       skipDuplicates: true,
@@ -630,7 +629,7 @@ couponMaxDiscountAmount: dto.couponMaxDiscountAmount,
       this.prisma.user.count({ where }),
       this.prisma.user.findMany({
         where,
-        select: { id: true, name: true, phone: true },
+        select: { id: true, name: true, phone: true, family: true },
         orderBy: { id: "asc" },
         take: validLimit,
       }),
@@ -644,6 +643,7 @@ couponMaxDiscountAmount: dto.couponMaxDiscountAmount,
         id: user.id,
         name: user.name,
         phone: user.phone,
+        family: user.family,
       })),
       sendsSms: false,
     };
@@ -669,6 +669,7 @@ couponMaxDiscountAmount: dto.couponMaxDiscountAmount,
               id: true,
               name: true,
               phone: true,
+              family: true,
               isActive: true,
             },
           },
@@ -726,10 +727,15 @@ couponMaxDiscountAmount: dto.couponMaxDiscountAmount,
 
         const activityKey = cart.lastActivityAt.toISOString();
 
-        const message = rule.messageTemplate.replace(
-          /{{\s*name\s*}}/gi,
-          user.name?.trim() || "دوست عزیز",
-        );
+        const message = rule.messageTemplate
+          .replace(
+            /{{\s*name\s*}}/gi,
+            user.name?.trim() || "دوست عزیز",
+          )
+          .replace(
+            /{{\s*family\s*}}/gi,
+            user.family?.trim() || "",
+          );
 
         candidates.push({
           cartId: cart.id,
@@ -786,6 +792,7 @@ couponMaxDiscountAmount: dto.couponMaxDiscountAmount,
         id: true,
         name: true,
         phone: true,
+        family: true,
         orders: {
           where: {
             paymentStatus: "PAID",
@@ -850,10 +857,15 @@ couponMaxDiscountAmount: dto.couponMaxDiscountAmount,
         continue;
       }
 
-      const message = rule.messageTemplate.replace(
-        /{{\s*name\s*}}/gi,
-        user.name?.trim() || "دوست عزیز",
-      );
+      const message = rule.messageTemplate
+        .replace(
+          /{{\s*name\s*}}/gi,
+          user.name?.trim() || "دوست عزیز",
+        )
+        .replace(
+          /{{\s*family\s*}}/gi,
+          user.family?.trim() || "",
+        );
 
       candidates.push({
         userId: user.id,

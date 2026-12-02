@@ -63,6 +63,7 @@ interface Order {
   user: {
     id: number;
     name: string;
+    family:string
     email: string;
     phone: string | null;
   };
@@ -796,7 +797,7 @@ const handleStatus = async (newStatus: string) => {
                 </div>
                 <div className="min-w-0">
                   <p className="break-words font-bold">
-                    {order.user?.name || "نام ثبت نشده"}
+                    {[order.user?.name, order.user?.family].filter(Boolean).join(" ") || "نام ثبت نشده"}
                   </p>
                   <p className="mt-1 text-xs text-[var(--v-text-secondary)]">
                     مشتری فروشگاه

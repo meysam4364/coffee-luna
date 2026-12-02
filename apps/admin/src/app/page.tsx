@@ -48,7 +48,7 @@ interface Stats {
     orderNumber: string;
     total: number;
     status: string;
-    user: { name: string; email: string };
+    user: { name: string; email: string; family:string };
     createdAt: string;
   }[];
 }
@@ -853,7 +853,7 @@ export default function AdminDashboard() {
                         className="text-sm font-medium"
                         style={{ color: "var(--v-text)" }}
                       >
-                        {order.user?.name || "بدون نام"}
+                        {[order.user?.name, order.user?.family].filter(Boolean).join(" ") || "بدون نام"}
                       </span>
 
                       {order.user?.email && (

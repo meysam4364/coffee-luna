@@ -142,6 +142,19 @@ export class CreateProductDto {
   @Min(0)
   price: number;
 
+  @ApiPropertyOptional({ example: 2500000 })
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  accountingPrice?: number;
+
+  @ApiPropertyOptional({ default: 0, example: 0 })
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  @Max(100)
+  accountingTaxPercent?: number;
+
   @ApiPropertyOptional({ example: 1990000 })
   @IsOptional()
   @IsNumber()
@@ -368,6 +381,19 @@ export class UpdateProductDto {
   @IsNumber()
   @Min(0)
   price?: number;
+
+  @ApiPropertyOptional({ example: 2500000 })
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  accountingPrice?: number;
+
+  @ApiPropertyOptional({ default: 0, example: 0 })
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  @Max(100)
+  accountingTaxPercent?: number;
 
   @ApiPropertyOptional()
   @IsOptional()

@@ -1,4 +1,4 @@
-﻿import {
+import {
   Body,
   Controller,
   Get,
@@ -16,6 +16,7 @@ import { CustomerClubService } from "./customer-club.service";
 import { CreateCustomerClubRuleDto } from "./dto/create-customer-club-rule.dto";
 import { CreateCustomerClubCampaignDto } from "./dto/create-customer-club-campaign.dto";
 import { SmsService } from "../sms/sms.service";
+import { SendSmsTestDto } from "./dto/send-sms-test.dto";
 
 @ApiTags("Customer Club")
 @ApiBearerAuth()
@@ -96,10 +97,13 @@ enqueueAbandonedCartReminders() {
 
   @Post("sms-test")
   @ApiOperation({
-    summary: "Send a guarded Customer Club test SMS to the configured test phone",
+    summary: "Send a Customer Club test SMS to the specified phone",
   })
-  sendSmsTest() {
-    return this.smsService.sendCustomerClubTestSms();
+  sendSmsTest(@Body() dto: SendSmsTestDto) {
+    return this.smsService.sendCustomerClubTestSms(
+      dto.phone,
+      dto.message,
+    );
   }
 
 @Post("campaigns/:id/send")

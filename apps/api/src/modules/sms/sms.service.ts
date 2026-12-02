@@ -1,4 +1,4 @@
-﻿import { Injectable, Logger } from "@nestjs/common";
+import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { PrismaService } from "../../common/prisma.service";
 import { EncryptionService } from "../settings/encryption.service";
@@ -381,43 +381,41 @@ private assertMelipayamakSuccess(rawResult: string): void {
     throw new Error(`ط§ط±ط§ط¦ظ‡â€Œط¯ظ‡ظ†ط¯ظ‡ ظ¾غŒط§ظ…ع© ظ¾ط´طھغŒط¨ط§ظ†غŒ ظ†ظ…غŒâ€Œط´ظˆط¯: ${provider}`);
   }
 
-  async sendCustomerClubTestSms(): Promise<{
-  accepted: true;
-  provider: "melipayamak";
-}> {
-  if (
-    this.configService.get<string>("CUSTOMER_CLUB_SMS_TEST_ENABLED") !==
-    "true"
-  ) {
-    throw new Error("Customer Club SMS test is disabled.");
+  async sendCustomerClubTestSms(
+    phone: string,
+    message: string,
+  ): Promise<{
+    accepted: true;
+    provider: string;
+  }> {
+    if (
+      this.configService.get<string>("CUSTOMER_CLUB_SMS_TEST_ENABLED") !==
+      "true"
+    ) {
+      throw new Error("ارسال پیامک آزمایشی غیرفعال است.");
+    }
+
+    const normalizedPhone = phone?.trim() ?? "";
+    const normalizedMessage = message?.trim() ?? "";
+
+    if (!/^\+?[0-9]{8,15}$/.test(normalizedPhone)) {
+      throw new Error("شماره موبایل معتبر نیست.");
+    }
+
+    if (!normalizedMessage) {
+      throw new Error("متن پیامک را وارد کنید.");
+    }
+
+    if (normalizedMessage.length > 1000) {
+      throw new Error("متن پیامک نباید بیشتر از ۱۰۰۰ کاراکتر باشد.");
+    }
+
+    const provider = await this.getProviderName();
+    await this.sendRaw(normalizedPhone, normalizedMessage);
+
+    return {
+      accepted: true,
+      provider,
+    };
   }
-
-  const phone = this.configService
-    .get<string>("CUSTOMER_CLUB_SMS_TEST_PHONE")
-    ?.trim();
-
-  if (!phone || !/^\+?[0-9]{8,15}$/.test(phone)) {
-    throw new Error(
-      "A valid CUSTOMER_CLUB_SMS_TEST_PHONE must be configured.",
-    );
-  }
-
-  const provider = await this.getProviderName();
-
-  if (provider !== "melipayamak") {
-    throw new Error(
-      "Customer Club SMS test requires Melipayamak as the active provider.",
-    );
-  }
-
-  await this.sendMelipayamak(
-    phone,
-    "Atlas Shop Customer Club SMS test. No action is required.",
-  );
-
-  return {
-    accepted: true,
-    provider: "melipayamak",
-  };
-}
 }

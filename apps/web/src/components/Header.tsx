@@ -203,7 +203,7 @@ export default function Header() {
   const { totalItems: itemCount } = useCart();
   const { balance, loading: walletLoading } = useWallet();
 
-  const [user, setUser] = useState<{ name?: string; email: string } | null>(
+  const [user, setUser] = useState<{ name?: string; email: string ,family :string } | null>(
     null,
   );
 
@@ -851,7 +851,7 @@ setWalletEnabled(settings.wallet_payment !== "false");
                     </span>
 
                     <span className="block truncate text-xs font-semibold text-[var(--dk-text)]">
-                      {user.name || user.email}
+                      {[user.name, user.family].filter(Boolean).join(" ") || user.email}
                     </span>
                   </span>
                 </Link>

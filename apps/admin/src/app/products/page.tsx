@@ -230,7 +230,7 @@ export default function ProductsPage() {
 
   useEffect(() => {
     Promise.all([
-      api.get<Category[]>("/categories"),
+      api.get<Category[]>("/categories/admin/all"),
       api.get<Brand[]>("/brands"),
     ])
       .then(([categoryData, brandData]) => {

@@ -16,6 +16,7 @@ interface OrderItem {
 interface OrderUser {
   id: number;
   name: string;
+  family: string;
   email: string;
 }
 
@@ -1723,7 +1724,8 @@ export default function OrdersPage() {
 
                     const isUpdating = updatingOrders.includes(order.id);
                     const customerName =
-                      order.user?.name || "مشتری بدون نام";
+  [order.user?.name, order.user?.family].filter(Boolean).join(" ") ||
+  "مشتری بدون نام";
                     const customerEmail = order.user?.email || "";
 
                     return (

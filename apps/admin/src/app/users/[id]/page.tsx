@@ -12,6 +12,7 @@ interface UserDetail {
   name: string;
   email: string;
   phone: string | null;
+  family: string | null;
   role: string;
   isActive: boolean;
   createdAt: string;
@@ -230,11 +231,11 @@ export default function UserDetailPage() {
               </div>
 
               <div className="border-t border-dashed border-gray-100 pt-3">
-                <p className="mb-1 text-xs text-gray-400">نام و نام خانوادگی</p>
-                <p className="break-words text-sm font-medium text-gray-700">
-                  {user.name || "—"}
-                </p>
-              </div>
+  <p className="mb-1 text-xs text-gray-400">نام و نام خانوادگی</p>
+  <p className="break-words text-sm font-medium text-gray-700">
+    {[user.name, user.family].filter(Boolean).join(" ") || "—"}
+  </p>
+</div>
 
               <div className="border-t border-dashed border-gray-100 pt-3">
                 <p className="mb-1 text-xs text-gray-400">ایمیل</p>
@@ -328,7 +329,7 @@ export default function UserDetailPage() {
                           <p className="mt-1 text-sm font-bold text-gray-800">
                             {Number(order.total || 0).toLocaleString("fa-IR")}
                             <span className="mr-1 text-xs font-normal text-gray-400">
-                              تومان
+                              ریال
                             </span>
                           </p>
                         </div>
@@ -399,7 +400,7 @@ export default function UserDetailPage() {
                           <td className="whitespace-nowrap px-4 py-4 font-medium text-gray-700">
                             {Number(order.total || 0).toLocaleString("fa-IR")}
                             <span className="mr-1 text-xs text-gray-400">
-                              تومان
+                              ریال
                             </span>
                           </td>
 
