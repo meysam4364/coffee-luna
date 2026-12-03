@@ -26,7 +26,10 @@ type Campaign = {
   name: string;
   messageTemplate: string;
   audienceType: "ALL_WITH_PHONE" | "NO_PURCHASE" | "NOT_PURCHASED_SINCE";
-  audienceConfig?: { since?: string } | null;
+  audienceConfig?: {
+  since?: string;
+  manualPhones?: string[];
+} | null;
   createdAt?: string;
   status: string;
 };
@@ -35,7 +38,16 @@ type AudiencePreview = {
   campaignId: number;
   audienceType: string;
   total: number;
-  preview: Array<{ id: number; name?: string | null; phone?: string | null ; family?: string | null }>;
+  preview: Array<{
+    id: number;
+    name?: string | null;
+    phone?: string | null;
+    family?: string | null;
+    sendStatus?: string;
+    sendError?: string | null;
+    sentAt?: string | null;
+    source?: "CUSTOMER" | "MANUAL";
+  }>;
   sendsSms: boolean;
 };
 
@@ -122,6 +134,7 @@ const [couponExpiryDays, setCouponExpiryDays] = useState("0");
   const [couponValue, setCouponValue] = useState("");
 
   const [campaignName, setCampaignName] = useState("");
+  const [manualPhones, setManualPhones] = useState("");
   const [campaignMessage, setCampaignMessage] = useState(
     "سلام {{name}} برای خرید بعدی شما پیشنهادی داریم."
   );
@@ -229,40 +242,61 @@ body.couponExpiryDays = Number(couponExpiryDays);
     }
   }
 
-  async function handleCreateCampaign(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setBusy(true);
-    setError("");
-    setNotice("");
-    setAudienceResult(null);
+async function handleCreateCampaign(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  setError("");
+  setNotice("");
+  setAudienceResult(null);
 
-    try {
-      const body: Record<string, unknown> = {
-        name: campaignName.trim(),
-        messageTemplate: campaignMessage.trim(),
-        audienceType,
-      };
+  const parsedManualPhones = manualPhones
+    .split(/[\n,;]+/)
+    .map((phone) => phone.trim())
+    .filter(Boolean);
 
-      if (audienceType === "NOT_PURCHASED_SINCE") {
-        if (!sinceDate) {
-          setError("برای این نوع مخاطب تاریخ الزامی است.");
-          return;
-        }
-        body.audienceConfig = {
-          since: new Date(`${sinceDate}T00:00:00`).toISOString(),
-        };
+  if (parsedManualPhones.length > 500) {
+    setError("حداکثر ۵۰۰ شماره موبایل دستی می‌توان وارد کرد.");
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    const body: Record<string, unknown> = {
+      name: campaignName.trim(),
+      messageTemplate: campaignMessage.trim(),
+      audienceType,
+    };
+
+    if (parsedManualPhones.length > 0) {
+      body.manualPhones = parsedManualPhones;
+    }
+
+    if (audienceType === "NOT_PURCHASED_SINCE") {
+      if (!sinceDate) {
+        setError("برای این نوع مخاطب تاریخ الزامی است.");
+        return;
       }
 
-      await api.post<Campaign>("/admin/customer-club/campaigns", body);
-      setCampaignName("");
-      setNotice("کمپین ایجاد شد. ارسال پیامک انجام نشده است.");
-      await loadData();
-    } catch (err) {
-      setError(errorMessage(err));
-    } finally {
-      setBusy(false);
+      body.audienceConfig = {
+        since: new Date(`${sinceDate}T00:00:00`).toISOString(),
+      };
     }
+
+    await api.post<Campaign>("/admin/customer-club/campaigns", body);
+
+    setCampaignName("");
+    setManualPhones("");
+
+    setNotice("کمپین ایجاد شد.");
+    await loadData();
+  } catch (err) {
+    setError(errorMessage(err));
+  } finally {
+    setBusy(false);
   }
+}
+
+
 
   async function previewAudience(campaignId: number) {
     setBusy(true);
@@ -1008,13 +1042,14 @@ return (
                 </p>
               </div>
 
-              <div className="mt-4 overflow-x-auto rounded-lg border border-blue-100 bg-white">
-                <table className="w-full min-w-[450px] text-right text-sm">
-                  <thead className="bg-blue-50 text-slate-600">
+              <div className="mt-4 max-h-[500px] overflow-auto rounded-lg border border-blue-100 bg-white">
+                <table className="w-full min-w-[650px] text-right text-sm">
+                  <thead className="sticky top-0 z-10 bg-blue-50 text-slate-600">
                     <tr>
-                      <th className="p-3">شناسه</th>
+                      <th className="p-3 text-right">شناسه / نوع</th>
                       <th className="p-3">نام و نام خانوادگی</th>
                       <th className="p-3">شماره تماس</th>
+                      <th className="p-3">وضعیت ارسال پیامک</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1023,18 +1058,47 @@ return (
                         key={user.id}
                         className="border-t border-slate-100"
                       >
-                        <td className="p-3">{user.id}</td>
+                        <td className="p-3">
+  {user.source === "MANUAL" ? "دستی" : user.id}
+</td>
                         <td className="p-3">
   {[user.name, user.family].filter(Boolean).join(" ") || "—"}
 </td>
                         <td className="p-3">{user.phone || "—"}</td>
+                        <td className="p-3">
+  <div>
+    {user.sendStatus === "SENT"
+      ? "پذیرفته‌شده توسط سرویس پیامک"
+      : user.sendStatus === "PENDING"
+        ? "در انتظار ارسال"
+        : user.sendStatus === "FAILED"
+          ? "ناموفق"
+          : user.sendStatus === "UNKNOWN"
+            ? "نتیجه نامشخص"
+            : user.sendStatus === "CANCELLED"
+              ? "لغوشده"
+              : "هنوز در صف نیست"}
+  </div>
+
+  {user.sentAt && (
+    <div className="mt-1 text-xs text-slate-500">
+      {new Date(user.sentAt).toLocaleString("fa-IR")}
+    </div>
+  )}
+
+  {user.sendError && (
+    <div className="mt-1 max-w-xs text-xs text-red-600">
+      {user.sendError}
+    </div>
+  )}
+</td>
                       </tr>
                     ))}
 
                     {audienceResult.preview.length === 0 && (
                       <tr>
                         <td
-                          colSpan={3}
+                          colSpan={4}
                           className="p-4 text-center text-slate-400"
                         >
                           مخاطبی برای نمایش وجود ندارد.
@@ -1113,6 +1177,25 @@ return (
                   />
                 </label>
               )}
+
+
+<label className="space-y-2 text-sm sm:col-span-2">
+  <span className="font-medium text-slate-700">
+    شماره‌های موبایل دستی (اختیاری)
+  </span>
+  <textarea
+    className={inputClass}
+    rows={4}
+    maxLength={15000}
+    value={manualPhones}
+    onChange={(e) => setManualPhones(e.target.value)}
+    placeholder={"09121234567\n09351234567"}
+  />
+  <span className="block text-xs text-slate-400">
+    هر شماره را در یک خط وارد کنید. شماره‌ها با مخاطبان داخل سایت مقایسه می‌شوند و موارد حذف خواهند شد.
+  </span>
+</label>
+
 
               <label className="space-y-2 text-sm sm:col-span-2">
                 <span className="font-medium text-slate-700">

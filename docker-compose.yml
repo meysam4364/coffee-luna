@@ -12,6 +12,7 @@ services:
       JWT_EXPIRES_IN: 7d
       PORT: 8000
       CORS_ORIGIN: https://iranlunacoffee.com,https://www.iranlunacoffee.com
+      CUSTOMER_CLUB_SMS_SENDING_ENABLED: "true"
     env_file:
       - .env
     volumes:

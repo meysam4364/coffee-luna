@@ -4,6 +4,8 @@ import {
   IsOptional,
   IsString,
   MaxLength,
+  IsArray,
+  ArrayMaxSize,
 } from "class-validator";
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 
@@ -35,4 +37,15 @@ export class CreateCustomerClubCampaignDto {
   @IsOptional()
   @IsObject()
   audienceConfig?: Record<string, unknown>;
+
+   @ApiPropertyOptional({
+  type: [String],
+  description: "Additional mobile phone numbers for this campaign",
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(500)
+  @IsString({ each: true })
+  @MaxLength(30, { each: true })
+  manualPhones?: string[];
 }

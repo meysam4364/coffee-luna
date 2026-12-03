@@ -79,6 +79,16 @@ function StatusIcon({
   );
 }
 
+const getPaymentStatusText = (status: PaymentResult["status"]) => {
+  const statuses: Record<PaymentResult["status"], string> = {
+    PAID: "پرداخت شده",
+    PENDING: "در انتظار پرداخت",
+    FAILED: "پرداخت ناموفق",
+  };
+
+  return statuses[status];
+};
+
 function PaymentResultContent() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
@@ -336,11 +346,13 @@ const isPending = result.status === "PENDING";
                 <span
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold ${
                     isSuccess
-                      ? "bg-emerald-100 text-emerald-700"
-                      : "bg-rose-100 text-rose-700"
+  ? "bg-emerald-100 text-emerald-700"
+  : isPending
+    ? "bg-amber-100 text-amber-700"
+    : "bg-rose-100 text-rose-700"
                   }`}
                 >
-                  {result.status}
+                  {getPaymentStatusText(result.status)}
                 </span>
               </div>
 

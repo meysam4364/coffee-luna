@@ -97,6 +97,8 @@ async trackCartActivity(userId: number) {
 }
 
 
+
+
 async enqueueCampaign(campaignId: number) {
   return this.prisma.$transaction(async (tx) => {
     const campaign = await tx.customerClubCampaign.findUnique({
@@ -114,7 +116,7 @@ async enqueueCampaign(campaignId: number) {
     }
 
     const config = campaign.audienceConfig as
-      | { since?: string }
+      | { since?: string; manualPhones?: string[] }
       | null;
 
     const where: any = {
@@ -150,9 +152,81 @@ async enqueueCampaign(campaignId: number) {
       orderBy: { id: "asc" },
     });
 
-    if (users.length === 0) {
+    type CampaignRecipient = {
+      eventKey: string;
+      userId: number | null;
+      phone: string;
+      name: string;
+      family: string;
+    };
+
+    const seenPhones = new Set<string>();
+
+    const getPhoneKey = (phone: string) => {
+      try {
+        return this.normalizeManualPhone(phone);
+      } catch {
+        return phone.trim();
+      }
+    };
+
+    const customerRecipients: CampaignRecipient[] = users
+      .filter((user) => {
+            if (!user.phone?.trim()) {
+      return false;
+    }
+
+    try {
+      this.normalizeManualPhone(user.phone);
+    } catch {
+      return false;
+    }
+
+    const key = getPhoneKey(user.phone);
+
+        if (seenPhones.has(key)) {
+          return false;
+        }
+
+        seenPhones.add(key);
+        return true;
+      })
+      .map((user) => ({
+        eventKey: `campaign:${campaignId}:user:${user.id}`,
+        userId: user.id,
+        phone: user.phone!,
+        name: user.name,
+        family: user.family ?? "",
+      }));
+
+    const manualRecipients: CampaignRecipient[] = [];
+
+    for (const rawPhone of config?.manualPhones ?? []) {
+      const phone = this.normalizeManualPhone(rawPhone);
+
+      if (seenPhones.has(phone)) {
+        continue;
+      }
+
+      seenPhones.add(phone);
+
+      manualRecipients.push({
+        eventKey: `campaign:${campaignId}:phone:${phone}`,
+        userId: null,
+        phone,
+        name: "دوست عزیز",
+        family: "",
+      });
+    }
+
+    const recipients = [
+      ...customerRecipients,
+      ...manualRecipients,
+    ];
+
+    if (recipients.length === 0) {
       throw new BadRequestException(
-        "No eligible customers with phone numbers were found",
+        "No eligible customers or manual phone numbers were found",
       );
     }
 
@@ -172,16 +246,16 @@ async enqueueCampaign(campaignId: number) {
     }
 
     const result = await tx.customerClubSend.createMany({
-      data: users.map((user) => ({
-        eventKey: `campaign:${campaignId}:user:${user.id}`,
+      data: recipients.map((recipient) => ({
+        eventKey: recipient.eventKey,
         kind: "CAMPAIGN",
         status: "PENDING",
         campaignId,
-        userId: user.id,
-        phone: user.phone!,
+        userId: recipient.userId,
+        phone: recipient.phone,
         message: campaign.messageTemplate
-          .replace(/{{\s*name\s*}}/g, user.name)
-          .replace(/{{\s*family\s*}}/gi, user.family ?? ""),
+          .replace(/{{\s*name\s*}}/g, recipient.name)
+          .replace(/{{\s*family\s*}}/gi, recipient.family),
         scheduledAt: new Date(),
       })),
       skipDuplicates: true,
@@ -190,7 +264,7 @@ async enqueueCampaign(campaignId: number) {
     return {
       campaignId,
       status: "QUEUED",
-      eligibleCount: users.length,
+      eligibleCount: recipients.length,
       queuedCount: result.count,
       sendsSms: false,
       message:
@@ -198,6 +272,8 @@ async enqueueCampaign(campaignId: number) {
     };
   });
 }
+
+
 
 
 async cancelCartReminders(cartId: number) {
@@ -545,109 +621,233 @@ couponMaxDiscountAmount: dto.couponMaxDiscountAmount,
     });
   }
 
-  async createCampaign(dto: {
-    name: string;
-    messageTemplate: string;
-    audienceType: string;
-    audienceConfig?: Record<string, unknown>;
-  }) {
-    if (
-      dto.audienceType === "NOT_PURCHASED_SINCE" &&
-      typeof dto.audienceConfig?.since !== "string"
-    ) {
-      throw new BadRequestException(
-        "A valid since date is required for this audience",
-      );
-    }
+  private normalizeManualPhone(value: string): string {
+  const normalizedDigits = value.replace(/[۰-۹٠-٩]/g, (digit) => {
+    const code = digit.charCodeAt(0);
+    return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660);
+  });
 
-    if (dto.audienceType === "NOT_PURCHASED_SINCE") {
-      const since = new Date(dto.audienceConfig!.since as string);
+  let phone = normalizedDigits.trim().replace(/[\s()-]/g, "");
 
-      if (Number.isNaN(since.getTime())) {
-        throw new BadRequestException("Invalid audience since date");
-      }
-    }
-
-    return this.prisma.customerClubCampaign.create({
-      data: {
-        name: dto.name,
-        messageTemplate: dto.messageTemplate,
-        audienceType: dto.audienceType,
-        audienceConfig: dto.audienceConfig
-          ? JSON.parse(JSON.stringify(dto.audienceConfig))
-          : undefined,
-        status: "DRAFT",
-      },
-    });
+  if (phone.startsWith("+98")) {
+    phone = `0${phone.slice(3)}`;
+  } else if (phone.startsWith("0098")) {
+    phone = `0${phone.slice(4)}`;
+  } else if (phone.startsWith("98")) {
+    phone = `0${phone.slice(2)}`;
   }
 
-  async previewCampaignAudience(
-    campaignId: number,
-    limit = 20,
+  if (!/^09\d{9}$/.test(phone)) {
+    throw new BadRequestException(
+      `Invalid Iranian mobile number: ${value}`,
+    );
+  }
+
+  return phone;
+}
+
+ async createCampaign(dto: {
+  name: string;
+  messageTemplate: string;
+  audienceType: string;
+  audienceConfig?: Record<string, unknown>;
+  manualPhones?: string[];
+}) {
+  if (
+    dto.audienceType === "NOT_PURCHASED_SINCE" &&
+    typeof dto.audienceConfig?.since !== "string"
   ) {
-    const campaign = await this.prisma.customerClubCampaign.findUnique({
-      where: { id: campaignId },
-    });
+    throw new BadRequestException(
+      "A valid since date is required for this audience",
+    );
+  }
 
-    if (!campaign) {
-      throw new NotFoundException("Customer Club campaign not found");
+  if (dto.audienceType === "NOT_PURCHASED_SINCE") {
+    const since = new Date(dto.audienceConfig!.since as string);
+
+    if (Number.isNaN(since.getTime())) {
+      throw new BadRequestException("Invalid audience since date");
+    }
+  }
+
+  const manualPhones = [
+    ...new Set(
+      (dto.manualPhones ?? []).map((phone) =>
+        this.normalizeManualPhone(phone),
+      ),
+    ),
+  ];
+
+  const audienceConfig = {
+    ...(dto.audienceConfig ?? {}),
+    ...(manualPhones.length > 0 ? { manualPhones } : {}),
+  };
+
+  return this.prisma.customerClubCampaign.create({
+    data: {
+      name: dto.name,
+      messageTemplate: dto.messageTemplate,
+      audienceType: dto.audienceType,
+      audienceConfig:
+        Object.keys(audienceConfig).length > 0
+          ? JSON.parse(JSON.stringify(audienceConfig))
+          : undefined,
+      status: "DRAFT",
+    },
+  });
+}
+
+ async previewCampaignAudience(
+  campaignId: number,
+) {
+  const campaign = await this.prisma.customerClubCampaign.findUnique({
+    where: { id: campaignId },
+  });
+
+  if (!campaign) {
+    throw new NotFoundException("Customer Club campaign not found");
+  }
+
+
+  const config = campaign.audienceConfig as
+    | { since?: string; manualPhones?: string[] }
+    | null;
+
+  const where: any = {
+    isActive: true,
+    phone: { not: null },
+  };
+
+  const successfulOrder = {
+    paymentStatus: "PAID" as const,
+    status: { not: "CANCELLED" as const },
+  };
+
+  if (campaign.audienceType === "NO_PURCHASE") {
+    where.orders = { none: successfulOrder };
+  } else if (campaign.audienceType === "NOT_PURCHASED_SINCE") {
+    if (!config?.since || Number.isNaN(Date.parse(config.since))) {
+      throw new BadRequestException("Invalid audience since date");
     }
 
-    const validLimit = Math.min(Math.max(limit, 1), 100);
-    const config = campaign.audienceConfig as
-      | { since?: string }
-      | null;
-
-    const where: any = {
-      isActive: true,
-      phone: { not: null },
+    where.orders = {
+      none: {
+        ...successfulOrder,
+        createdAt: { gte: new Date(config.since) },
+      },
     };
+  } else if (campaign.audienceType !== "ALL_WITH_PHONE") {
+    throw new BadRequestException("Unsupported campaign audience");
+  }
 
-    const successfulOrder = {
-      paymentStatus: "PAID" as const,
-      status: { not: "CANCELLED" as const },
-    };
+  const users = await this.prisma.user.findMany({
+    where,
+    select: { id: true, name: true, phone: true, family: true },
+    orderBy: { id: "asc" },
+  });
 
-    if (campaign.audienceType === "NO_PURCHASE") {
-      where.orders = { none: successfulOrder };
-    } else if (campaign.audienceType === "NOT_PURCHASED_SINCE") {
-      if (!config?.since || Number.isNaN(Date.parse(config.since))) {
-        throw new BadRequestException("Invalid audience since date");
+  const seenPhones = new Set<string>();
+
+  const getPhoneKey = (phone: string) => {
+    try {
+      return this.normalizeManualPhone(phone);
+    } catch {
+      return phone.trim();
+    }
+  };
+
+  const customerRecipients = users
+    .filter((user) => {
+      if (!user.phone?.trim()) {
+        return false;
       }
 
-      where.orders = {
-        none: {
-          ...successfulOrder,
-          createdAt: { gte: new Date(config.since) },
-        },
+      try {
+  this.normalizeManualPhone(user.phone);
+} catch {
+  return false;
+}
+
+      const key = getPhoneKey(user.phone);
+
+      if (seenPhones.has(key)) {
+        return false;
+      }
+
+      seenPhones.add(key);
+      return true;
+    })
+    .map((user) => ({
+      id: user.id,
+      name: user.name,
+      phone: user.phone,
+      family: user.family,
+      source: "CUSTOMER" as const,
+    }));
+
+  const manualRecipients = (config?.manualPhones ?? [])
+    .map((phone, index) => {
+      const normalizedPhone = this.normalizeManualPhone(phone);
+
+      if (seenPhones.has(normalizedPhone)) {
+        return null;
+      }
+
+      seenPhones.add(normalizedPhone);
+
+      return {
+        id: -(index + 1),
+        name: "مخاطب دستی",
+        phone: normalizedPhone,
+        family: null,
+        source: "MANUAL" as const,
       };
-    } else if (campaign.audienceType !== "ALL_WITH_PHONE") {
-      throw new BadRequestException("Unsupported campaign audience");
-    }
+    })
+    .filter((recipient) => recipient !== null);
 
-    const [count, users] = await this.prisma.$transaction([
-      this.prisma.user.count({ where }),
-      this.prisma.user.findMany({
-        where,
-        select: { id: true, name: true, phone: true, family: true },
-        orderBy: { id: "asc" },
-        take: validLimit,
-      }),
-    ]);
+  const recipients = [...customerRecipients, ...manualRecipients];
 
-    return {
-      campaignId: campaign.id,
-      audienceType: campaign.audienceType,
-      total: count,
-      preview: users.map((user) => ({
-        id: user.id,
-        name: user.name,
-        phone: user.phone,
-        family: user.family,
-      })),
-      sendsSms: false,
-    };
-  }
+
+const sends = await this.prisma.customerClubSend.findMany({
+  where: {
+    campaignId: campaign.id,
+    kind: "CAMPAIGN",
+  },
+  select: {
+    phone: true,
+    status: true,
+    error: true,
+    sentAt: true,
+  },
+  orderBy: { id: "desc" },
+});
+
+const sendsByPhone = new Map(
+  sends.map((send) => [getPhoneKey(send.phone), send]),
+);
+
+const preview = recipients.map((recipient) => {
+  const send = recipient.phone
+  ? sendsByPhone.get(getPhoneKey(recipient.phone))
+  : undefined;
+
+  return {
+    ...recipient,
+    sendStatus: send?.status ?? "NOT_QUEUED",
+    sendError: send?.error ?? null,
+    sentAt: send?.sentAt ?? null,
+  };
+});
+
+
+  return {
+    campaignId: campaign.id,
+    audienceType: campaign.audienceType,
+    total: recipients.length,
+    preview,
+    sendsSms: true,
+  };
+}
 
   
   async previewAbandonedCartQueue(limit = 50) {
