@@ -40,7 +40,7 @@
   "devDependencies": {
     "@csstools/postcss-oklab-function": "^5.0.16",
     "@tailwindcss/postcss": "^4.0.0",
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/sanitize-html": "^2.16.1",
