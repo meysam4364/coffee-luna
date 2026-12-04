@@ -67,7 +67,11 @@ const siteDescription =
   "خرید آنلاین با بهترین قیمت‌ها و ضمانت اصالت کالا";
 
 const faviconUrl = settings.shop_favicon
-  ? `${process.env.API_INTERNAL_URL?.replace(/\/api\/v1\/?$/, "") || "http://api:8000"}${settings.shop_favicon}`
+  ? settings.shop_favicon.startsWith("http")
+    ? settings.shop_favicon
+    : settings.shop_favicon.startsWith("/")
+      ? settings.shop_favicon
+      : `/${settings.shop_favicon}`
   : "/pwa-icons/icon-192.png";
 
   return {
