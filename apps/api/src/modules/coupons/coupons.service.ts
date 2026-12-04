@@ -143,7 +143,7 @@ export class CouponsService {
 
       if (userUsageCount >= coupon.maxUsesPerUser) {
         throw new BadRequestException(
-          "You have reached the usage limit for this coupon",
+          "این کد تخفیف به حداکثر استفاده مجاز خود رسیده است.",
         );
       }
     }
@@ -158,7 +158,7 @@ export class CouponsService {
 
       if (!hasMatch) {
         throw new BadRequestException(
-          "Coupon does not apply to any product in your cart",
+          "کد تخفیف شامل هیچ‌یک از محصولات موجود در سبد خرید شما نمی‌شود.",
         );
       }
     }
@@ -173,7 +173,7 @@ export class CouponsService {
 
       if (!hasMatch) {
         throw new BadRequestException(
-          "Coupon does not apply to any category in your cart",
+          "کد تخفیف شامل هیچ‌یک از دسته‌بندی‌های موجود در سبد خرید شما نمی‌شود.",
         );
       }
     }
@@ -215,7 +215,7 @@ export class CouponsService {
     const code = dto.code.trim();
 
     if (!code) {
-      throw new BadRequestException("Coupon code is required");
+      throw new BadRequestException("کد تخفیف الزامی است");
     }
 
     const existing = await this.prisma.coupon.findUnique({
@@ -223,7 +223,7 @@ export class CouponsService {
     });
 
     if (existing) {
-      throw new BadRequestException("Coupon code already exists");
+      throw new BadRequestException("کد تخفیف از قبل وجود دارد");
     }
 
     const type = this.normalizeType(dto.type);
@@ -234,7 +234,7 @@ export class CouponsService {
 
     if (maxOrder !== null && maxOrder < minOrder) {
       throw new BadRequestException(
-        "Maximum order amount cannot be less than minimum order amount",
+        "حداکثر مقدار سفارش نمی‌تواند کمتر از حداقل مقدار سفارش باشد.",
       );
     }
 
@@ -244,7 +244,7 @@ export class CouponsService {
       new Date(dto.expiresAt) < new Date(dto.startsAt)
     ) {
       throw new BadRequestException(
-        "Coupon expiry date cannot be before its start date",
+        "تاریخ انقضای کد تخفیف نمی‌تواند پیش از تاریخ شروع آن باشد.",
       );
     }
 
@@ -272,7 +272,7 @@ export class CouponsService {
     });
 
     if (!existing) {
-      throw new NotFoundException("Coupon not found");
+      throw new NotFoundException("کد تخفیف یافت نشد");
     }
 
     const data: Record<string, any> = {};
@@ -281,7 +281,7 @@ export class CouponsService {
       const code = dto.code.trim();
 
       if (!code) {
-        throw new BadRequestException("Coupon code is required");
+        throw new BadRequestException("کد تخفیف الزامی است");
       }
 
       const duplicate = await this.prisma.coupon.findFirst({
@@ -292,7 +292,7 @@ export class CouponsService {
       });
 
       if (duplicate) {
-        throw new BadRequestException("Coupon code already exists");
+        throw new BadRequestException("کد تخفیف از قبل وجود دارد");
       }
 
       data.code = code;
@@ -368,7 +368,7 @@ export class CouponsService {
       finalMaxOrder < finalMinOrder
     ) {
       throw new BadRequestException(
-        "Maximum order amount cannot be less than minimum order amount",
+        "حداکثر مقدار سفارش نمی‌تواند کمتر از حداقل مقدار سفارش باشد.",
       );
     }
 
@@ -392,7 +392,7 @@ export class CouponsService {
       finalExpiresAt < finalStartsAt
     ) {
       throw new BadRequestException(
-        "Coupon expiry date cannot be before its start date",
+        "تاریخ انقضای کد تخفیف نمی‌تواند پیش از تاریخ شروع آن باشد.",
       );
     }
 
@@ -408,7 +408,7 @@ export class CouponsService {
     });
 
     if (!coupon) {
-      throw new NotFoundException("Coupon not found");
+      throw new NotFoundException("کد تخفیف یافت نشد.");
     }
 
     return this.prisma.coupon.delete({
@@ -433,7 +433,7 @@ export class CouponsService {
     });
 
     if (!coupon) {
-      throw new NotFoundException("Coupon not found");
+      throw new NotFoundException("کد تخفیف یافت نشد");
     }
 
     const aggregation = await this.prisma.couponUsage.aggregate({

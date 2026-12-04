@@ -5,7 +5,7 @@ import {
   Logger,
 } from "@nestjs/common";
 import { PrismaService } from "../../common/prisma.service";
-import { join, extname } from "path";
+import { join, extname, basename } from "path";
 
 @Injectable()
 export class UploadService {
@@ -276,43 +276,168 @@ export class UploadService {
     };
   }
 
-  async deleteMedia(id: number): Promise<void> {
-    const file = await this.prisma.mediaFile.findUnique({ where: { id } });
-    if (!file) throw new BadRequestException("فایل یافت نشد");
+async deleteMedia(id: number): Promise<void> {
+  const file = await this.prisma.mediaFile.findUnique({
+    where: { id },
+  });
 
-    // Check if file is used in products
-    const productsWithFile = await this.prisma.product.findFirst({
-      where: { images: { path: "$", string_contains: file.filename } as any },
-    });
-    if (productsWithFile) {
-      throw new BadRequestException(
-        "این فایل در یک محصول استفاده شده است. ابتدا آن را از محصول حذف کنید.",
-      );
-    }
-
-    // Delete from filesystem
-    try {
-      const fs = await import("fs");
-      const { join } = await import("path");
-      const uploadDir = join(process.cwd(), "uploads");
-      const filepath = join(uploadDir, file.filename);
-      if (fs.existsSync(filepath)) {
-        fs.unlinkSync(filepath);
-      }
-      // Delete thumbnail files
-      const baseName = file.filename.slice(0, file.filename.lastIndexOf("."));
-      for (const { name } of this.THUMB_SIZES) {
-        const thumbPath = join(uploadDir, `${baseName}-${name}.webp`);
-        if (fs.existsSync(thumbPath)) {
-          fs.unlinkSync(thumbPath);
-        }
-      }
-    } catch (err) {
-      this.logger.warn("Failed to delete media file from disk", (err as Error).message);
-    }
-
-    await this.prisma.mediaFile.delete({ where: { id } });
+  if (!file) {
+    throw new BadRequestException("فایل یافت نشد");
   }
+
+  // Prevent unsafe filesystem paths
+  const safeFilename = basename(file.filename);
+
+  if (!safeFilename || safeFilename !== file.filename) {
+    throw new BadRequestException("مسیر فایل معتبر نیست");
+  }
+
+  // Check references across image-bearing database models.
+  // to_jsonb(row)::text also covers nested JSON structures.
+  const references = await this.prisma.$queryRaw<
+    Array<{ used: boolean }>
+  >`
+    SELECT (
+      EXISTS (
+        SELECT 1 FROM public."Product"
+        WHERE position(${safeFilename} in to_jsonb("Product")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."ProductVariant"
+        WHERE position(${safeFilename} in to_jsonb("ProductVariant")::text) > 0
+      )
+      OR EXISTS (
+  SELECT 1 FROM public."product_attributes"
+  WHERE position(${safeFilename} in to_jsonb("product_attributes")::text) > 0
+)
+      OR EXISTS (
+        SELECT 1 FROM public."User"
+        WHERE position(${safeFilename} in to_jsonb("User")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."Shop"
+        WHERE position(${safeFilename} in to_jsonb("Shop")::text) > 0
+      )
+     OR EXISTS (
+  SELECT 1 FROM public."brands"
+  WHERE position(${safeFilename} in to_jsonb("brands")::text) > 0
+)
+      OR EXISTS (
+        SELECT 1 FROM public."Category"
+        WHERE position(${safeFilename} in to_jsonb("Category")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."ShopSettings"
+        WHERE position(${safeFilename} in to_jsonb("ShopSettings")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."SiteSlide"
+        WHERE position(${safeFilename} in to_jsonb("SiteSlide")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."PromoBanner"
+        WHERE position(${safeFilename} in to_jsonb("PromoBanner")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."SiteImage"
+        WHERE position(${safeFilename} in to_jsonb("SiteImage")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."ReviewMedia"
+        WHERE position(${safeFilename} in to_jsonb("ReviewMedia")::text) > 0
+      )
+    OR EXISTS (
+  SELECT 1 FROM public."fonts"
+  WHERE "mediaId" = ${id}
+     OR position(${safeFilename} in to_jsonb("fonts")::text) > 0
+)
+      OR EXISTS (
+        SELECT 1 FROM public."blog_posts"
+        WHERE position(${safeFilename} in to_jsonb("blog_posts")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."menu_items"
+        WHERE position(${safeFilename} in to_jsonb("menu_items")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."page_sections"
+        WHERE position(${safeFilename} in to_jsonb("page_sections")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."section_blocks"
+        WHERE position(${safeFilename} in to_jsonb("section_blocks")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."mega_menu_config"
+        WHERE position(${safeFilename} in to_jsonb("mega_menu_config")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."mega_menu_category_configs"
+        WHERE position(${safeFilename} in to_jsonb("mega_menu_category_configs")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."stories"
+        WHERE position(${safeFilename} in to_jsonb("stories")::text) > 0
+      )
+      OR EXISTS (
+        SELECT 1 FROM public."popups"
+        WHERE position(${safeFilename} in to_jsonb("popups")::text) > 0
+      )
+    ) AS used
+  `;
+
+  if (references[0]?.used) {
+    throw new BadRequestException(
+      "این فایل در بخش دیگری از سایت استفاده شده است. ابتدا آن را از محل استفاده حذف کنید.",
+    );
+  }
+
+  // Delete the database record first.
+  // If this fails, the physical file remains untouched.
+  await this.prisma.mediaFile.delete({
+    where: { id },
+  });
+
+  // Delete physical file and generated thumbnails.
+  try {
+    const fs = await import("fs");
+
+    const uploadDir = join(
+      process.cwd(),
+      "apps",
+      "api",
+      "uploads",
+    );
+
+    const filepath = join(uploadDir, safeFilename);
+
+    if (fs.existsSync(filepath)) {
+      fs.unlinkSync(filepath);
+    }
+
+    const extensionIndex = safeFilename.lastIndexOf(".");
+    const baseName =
+      extensionIndex >= 0
+        ? safeFilename.slice(0, extensionIndex)
+        : safeFilename;
+
+    for (const { name } of this.THUMB_SIZES) {
+      const thumbPath = join(
+        uploadDir,
+        `${baseName}-${name}.webp`,
+      );
+
+      if (fs.existsSync(thumbPath)) {
+        fs.unlinkSync(thumbPath);
+      }
+    }
+  } catch (err) {
+    this.logger.warn(
+      "Failed to delete media file from disk",
+      (err as Error).message,
+    );
+  }
+}
 
   async updateMedia(
     id: number,
