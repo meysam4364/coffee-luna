@@ -1279,7 +1279,8 @@ setWalletEnabled(settings.wallet_payment !== "false");
       <Link
         href="/cart"
         aria-label="سبد خرید"
-        className="relative flex h-11 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[var(--dk-primary)] active:scale-95"
+        className="relative flex h-11 w-10 shrink-0 items-center justify-center rounded-xl text-[var(--dk-primary)] active:scale-95"
+style={{ backgroundColor: "color-mix(in srgb, var(--dk-primary) 10%, white)" }}
       >
         <svg
           className="h-5 w-5"
@@ -1321,7 +1322,11 @@ setWalletEnabled(settings.wallet_payment !== "false");
 
       <Link
         href="/special-offers"
-        className="shrink-0 rounded-full bg-red-50 px-3 py-1.5 text-[11px] font-semibold text-red-600 active:bg-red-100"
+        className="shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold active:opacity-75"
+style={{
+  backgroundColor: "color-mix(in srgb, var(--dk-primary) 10%, white)",
+  color: "var(--dk-primary)",
+}}
       >
         پیشنهادهای ویژه
       </Link>

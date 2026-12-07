@@ -60,7 +60,7 @@ export default function NotifDropdown({ onClose }: { onClose: () => void }) {
           list.map((n) => (
             <div
               key={n.id}
-              className={`px-4 py-3 border-b border-gray-50 hover:bg-gray-50 ${!n.isRead ? "bg-red-50" : ""}`}
+              className={`px-4 py-3 border-b border-gray-50 hover:bg-gray-50 ${!n.isRead ? "bg-[color-mix(in_srgb,var(--dk-primary)_6%,white)]" : ""}`}
             >
               <div className="flex items-start gap-2">
                 <div className="flex-1 min-w-0">

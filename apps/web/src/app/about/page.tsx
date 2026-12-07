@@ -121,14 +121,14 @@ export default function AboutPage() {
           <div
             className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full opacity-20 blur-3xl"
             style={{
-              background: "#dc2626",
+              background: "var(--dk-primary)",
             }}
           />
 
           <div
             className="pointer-events-none absolute -left-40 top-32 h-[350px] w-[350px] rounded-full opacity-10 blur-3xl"
             style={{
-              background: "#dc2626",
+              background: "var(--dk-primary)",
             }}
           />
 
@@ -141,10 +141,10 @@ export default function AboutPage() {
                   className="mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium"
                   style={{
                     borderColor:
-                      "#fecaca",
+                      "color-mix(in srgb, var(--dk-primary) 20%, white)",
                     background:
-                      "#fff1f2",
-                    color: "#dc2626",
+                      "color-mix(in srgb, var(--dk-primary) 5%, white)",
+                    color: "var(--dk-primary)",
                   }}
                 >
                   <Icon icon="fa6-solid:building" width={16} />
@@ -165,7 +165,7 @@ export default function AboutPage() {
                     href="/products"
                     className="inline-flex h-12 items-center gap-2 rounded-xl px-6 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
                     style={{
-                      background: "#dc2626",
+                      background: "var(--dk-primary)",
                     }}
                   >
                     <span>مشاهده محصولات</span>
@@ -194,15 +194,15 @@ export default function AboutPage() {
                 <div
                   className="relative mx-auto aspect-square max-w-[430px] rounded-[40px] p-8 my-8"
                  style={{
-  background: "linear-gradient(145deg, #ffffff, #fff1f2)",
-  border: "1px solid #fecaca",
-  boxShadow: "0 30px 80px rgba(220, 38, 38, 0.12)",
+  background: "linear-gradient(145deg, #ffffff, color-mix(in srgb, var(--dk-primary) 5%, white))",
+  border: "1px solid color-mix(in srgb, var(--dk-primary) 20%, white)",
+  boxShadow: "0 30px 80px color-mix(in srgb, var(--dk-primary) 12%, transparent)",
 }}
                 >
                   <div
                     className="absolute -right-5 -top-5 flex h-20 w-20 items-center justify-center rounded-3xl text-white shadow-xl"
                     style={{
-                      background: "#dc2626",
+                      background: "var(--dk-primary)",
                     }}
                   >
                     <Icon icon="fa6-solid:store" width={30} />
@@ -213,8 +213,8 @@ export default function AboutPage() {
                       className="mb-6 flex h-28 w-28 items-center justify-center rounded-[32px]"
                       style={{
                         background:
-                          "#fee2e2",
-                        color: "#dc2626",
+                          "color-mix(in srgb, var(--dk-primary) 12%, white)",
+                        color: "var(--dk-primary)",
                       }}
                     >
                       <Icon icon="fa6-solid:shop" width={58} />
@@ -240,8 +240,8 @@ export default function AboutPage() {
                       className="flex h-10 w-10 items-center justify-center rounded-xl"
                       style={{
                         background:
-                          "#fee2e2",
-                        color: "#dc2626",
+                          "color-mix(in srgb, var(--dk-primary) 12%, white)",
+                        color: "var(--dk-primary)",
                       }}
                     >
                       <Icon icon="fa6-solid:shield-halved" width={18} />
@@ -272,7 +272,7 @@ export default function AboutPage() {
                 <span
                   className="text-sm font-bold"
                   style={{
-                    color: "#dc2626",
+                    color: "var(--dk-primary)",
                   }}
                 ></span>
 
@@ -305,8 +305,8 @@ export default function AboutPage() {
                     <div
                       className="mb-7 flex h-16 w-16 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110"
                       style={{
-                        background: "#fee2e2",
-color: "#dc2626",
+                        background: "color-mix(in srgb, var(--dk-primary) 12%, white)",
+color: "var(--dk-primary)",
                       }}
                     >
                       <Icon icon={item.icon || "fa6-solid:star"} width={26} />
@@ -321,7 +321,7 @@ color: "#dc2626",
                     <div
                       className="mt-7 h-1 w-10 rounded-full transition-all duration-300 group-hover:w-20"
                       style={{
-                        background: "#dc2626",
+                        background: "var(--dk-primary)",
                       }}
                     />
                   </div>
@@ -341,7 +341,7 @@ color: "#dc2626",
               <div
                 className="relative overflow-hidden rounded-[32px] px-5 py-10 md:px-10"
                 style={{
-                  background: "linear-gradient(135deg, #dc2626 0%, #991b1b 100%)",
+                  background: "linear-gradient(135deg, var(--dk-primary) 0%, color-mix(in srgb, var(--dk-primary) 75%, black) 100%)",
 color: "#ffffff",
                 }}
               >
@@ -391,7 +391,7 @@ color: "#ffffff",
                   <span
                     className="text-sm font-bold"
                     style={{
-                      color: "#dc2626",
+                      color: "var(--dk-primary)",
                     }}
                   >
                     تیم اطلسو
@@ -428,8 +428,8 @@ color: "#ffffff",
                         <div
                           className="flex h-full w-full items-center justify-center"
                           style={{
-                            background: "#fff1f2",
-color: "#dc2626",
+                            background: "color-mix(in srgb, var(--dk-primary) 5%, white)",
+color: "var(--dk-primary)",
                           }}
                         >
                           <Icon icon="fa6-solid:user" width={65} />
@@ -445,7 +445,7 @@ color: "#dc2626",
                       <p
                         className="mt-2 text-sm font-medium"
                         style={{
-                          color: "#dc2626",
+                          color: "var(--dk-primary)",
                         }}
                       >
                         {member.role}
@@ -474,14 +474,14 @@ color: "#dc2626",
               <div
                 className="absolute -right-24 -top-24 h-56 w-56 rounded-full opacity-10 blur-2xl"
                 style={{
-                  background: "#dc2626",
+                  background: "var(--dk-primary)",
                 }}
               />
 
               <div
                 className="absolute -bottom-24 -left-24 h-56 w-56 rounded-full opacity-10 blur-2xl"
                 style={{
-                  background: "#dc2626",
+                  background: "var(--dk-primary)",
                 }}
               />
 
@@ -490,8 +490,8 @@ color: "#dc2626",
                   className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl"
                   style={{
                     background:
-                      "#fee2e2",
-                    color: "#dc2626",
+                      "color-mix(in srgb, var(--dk-primary) 12%, white)",
+                    color: "var(--dk-primary)",
                   }}
                 >
                   <Icon icon="fa6-solid:bag-shopping" width={23} />
@@ -510,7 +510,7 @@ color: "#dc2626",
                   href="/products"
                   className="mt-7 inline-flex h-12 items-center gap-2 rounded-xl px-7 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1"
                   style={{
-                    background: "#dc2626",
+                    background: "var(--dk-primary)",
                   }}
                 >
                   <span>شروع خرید</span>

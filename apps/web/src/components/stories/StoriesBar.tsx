@@ -138,7 +138,7 @@ useEffect(() => {
                 style={{
                   background:
                     story.bgColor ||
-                    "linear-gradient(135deg, #ef4056, #8b5cf6)",
+                    "linear-gradient(135deg, var(--dk-primary), var(--dk-secondary))",
                 }}
               >
                 <div className="w-full h-full rounded-full overflow-hidden border-2 border-white">
@@ -302,7 +302,7 @@ useEffect(() => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block mt-2 px-5 py-2 rounded-lg text-sm font-medium text-white transition-opacity hover:opacity-90"
-                  style={{ background: "var(--dk-primary, #8b5cf6)" }}
+                  style={{ background: "var(--dk-primary)" }}
                 >
                   مشاهده
                 </a>

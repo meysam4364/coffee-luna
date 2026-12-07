@@ -121,7 +121,7 @@ export class SizeGuideService {
 
     const data: Prisma.SizeGuideUncheckedCreateInput = {
       productId,
-      title: dto.title?.trim() || "راهنمای سایزبندی",
+      title: dto.title?.trim() || "جدول راهنما",
       columns: dto.columns as Prisma.InputJsonValue,
       rows: dto.rows as Prisma.InputJsonValue,
       isActive: dto.isActive ?? true,
@@ -146,7 +146,7 @@ export class SizeGuideService {
     });
 
     if (!guide) {
-      throw new NotFoundException("راهنمای سایزبندی این محصول وجود ندارد");
+      throw new NotFoundException("جدول راهنما این محصول وجود ندارد");
     }
 
     return this.prisma.sizeGuide.update({
@@ -162,14 +162,14 @@ export class SizeGuideService {
     });
 
     if (!guide) {
-      throw new NotFoundException("راهنمای سایزبندی پیدا نشد");
+      throw new NotFoundException("جدول راهنما پیدا نشد");
     }
 
     await this.prisma.sizeGuide.delete({
       where: { productId },
     });
 
-    return { message: "راهنمای سایزبندی با موفقیت حذف شد" };
+    return { message: "جدول راهنما با موفقیت حذف شد" };
   }
 
   // دریافت عمومی راهنمای فعال در فروشگاه
@@ -182,7 +182,7 @@ export class SizeGuideService {
     });
 
     if (!product?.sizeGuide || !product.sizeGuide.isActive) {
-      throw new NotFoundException("راهنمای سایزبندی برای این محصول موجود نیست");
+      throw new NotFoundException("جدول راهنما برای این محصول موجود نیست");
     }
 
     return product.sizeGuide;

@@ -766,10 +766,10 @@ export default function EditProductPage() {
         accountingTaxPercent: 0,
         salePrice: form.salePrice ? Number.parseFloat(form.salePrice) : null,
         discountPercent: form.discountPercent
-          ? Number.parseFloat(form.discountPercent)
-          : undefined,
-        discountStartAt: form.discountStartAt || undefined,
-        discountEndAt: form.discountEndAt || undefined,
+  ? Number.parseFloat(form.discountPercent)
+  : null,
+discountStartAt: form.discountStartAt || null,
+discountEndAt: form.discountEndAt || null,
         stock: Number.parseInt(form.stock, 10) || 0,
         lowStockThreshold: Number.parseInt(form.lowStockThreshold, 10) || 10,
         minOrderQty: Number.parseInt(form.minOrderQty, 10) || 1,
@@ -1275,7 +1275,7 @@ export default function EditProductPage() {
               subtitle="تعداد کالا، آستانه هشدار و محدودیت خرید"
               icon="tabler:building-warehouse"
             >
-              <div className="sm:col-span-2 lg:col-span-3 rounded-xl border p-4">
+              {/* <div className="sm:col-span-2 lg:col-span-3 rounded-xl border p-4">
                 <label className="flex cursor-pointer items-start gap-3">
                   <input
                     type="checkbox"
@@ -1299,7 +1299,7 @@ export default function EditProductPage() {
                     </span>
                   </span>
                 </label>
-              </div>
+              </div> */}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 <Field label="موجودی فعلی">
                   <input
@@ -1726,7 +1726,7 @@ export default function EditProductPage() {
                 </details>
 
                 {/* خلاصه موجودی */}
-                <div className="grid grid-cols-3 gap-2">
+                {/* <div className="grid grid-cols-3 gap-2">
                   {[
                     {
                       label: "موجودی حسابداری",
@@ -1780,10 +1780,10 @@ export default function EditProductPage() {
                       </p>
                     </div>
                   ))}
-                </div>
+                </div> */}
 
                 {/* عنوان گروه‌های رنگ */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                {/* <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3
                       className="text-sm font-bold"
@@ -1813,26 +1813,26 @@ export default function EditProductPage() {
                       .toLocaleString("fa-IR")}{" "}
                     سایز
                   </span>
-                </div>
+                </div> */}
 
                 {/* گروه‌های رنگ */}
-                {colorGroups.length === 0 ? (
+                {/* {colorGroups.length === 0 ? (
                   <EmptyState
                     icon="tabler:palette"
                     title="هنوز رنگی ثبت نشده است"
                     description="برای شروع، اولین گروه رنگ را اضافه کنید."
                   />
-                ) : (
-                  <div className="space-y-2.5">
+                    ) : (
+                   <div className="space-y-2.5">
                     {colorGroups.map((group, groupIndex) => (
                       <details
                         key={`${group.colorCode}-${groupIndex}`}
                         className="group/color overflow-hidden rounded-xl border"
                         style={{ borderColor: "var(--v-border)" }}
                         open={groupIndex === 0}
-                      >
+                      > */}
                         {/* سربرگ گروه رنگ */}
-                        <summary
+                        {/* <summary
                           className="flex cursor-pointer list-none items-center gap-2.5 p-3 [&::-webkit-details-marker]:hidden"
                           style={{ background: "var(--v-surface)" }}
                         >
@@ -1898,14 +1898,14 @@ export default function EditProductPage() {
                           >
                             <Icon icon="tabler:trash" className="h-4 w-4" />
                           </button>
-                        </summary>
+                        </summary> */}
 
-                        <div
+                        {/* <div
                           className="space-y-4 border-t p-3"
                           style={{ borderColor: "var(--v-border)" }}
-                        >
+                        > */}
                           {/* مشخصات رنگ */}
-                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                          {/* <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <Field label="نام رنگ">
                               <input
                                 className={inputClass}
@@ -1933,10 +1933,10 @@ export default function EditProductPage() {
                                 }
                               />
                             </Field>
-                          </div>
+                          </div> */}
 
                           {/* سربرگ سایزها */}
-                          <div className="flex flex-wrap items-center justify-between gap-2">
+                          {/* <div className="flex flex-wrap items-center justify-between gap-2">
                             <div>
                               <p
                                 className="text-xs font-bold"
@@ -1961,9 +1961,9 @@ export default function EditProductPage() {
                               <Icon icon="tabler:plus" className="h-4 w-4" />
                               افزودن سایز
                             </button>
-                          </div>
+                          </div> */}
 
-                          {group.sizes.length === 0 ? (
+                          {/* {group.sizes.length === 0 ? (
                             <p
                               className="rounded-lg border border-dashed p-4 text-center text-xs"
                               style={{
@@ -1981,7 +1981,7 @@ export default function EditProductPage() {
                                   className="group/size overflow-hidden rounded-xl border"
                                   style={{ borderColor: "var(--v-border)" }}
                                 >
-                                  {/* سربرگ جمع‌شونده سایز */}
+                                  
                                   <summary
                                     className="flex cursor-pointer list-none items-center gap-2 p-3 [&::-webkit-details-marker]:hidden"
                                     style={{ background: "var(--v-bg)" }}
@@ -2058,7 +2058,7 @@ export default function EditProductPage() {
                                     />
                                   </summary>
 
-                                  {/* فیلدهای قابل باز و بسته شدن سایز */}
+                                  
                                   <div
                                     className="space-y-3 border-t p-3"
                                     style={{ borderColor: "var(--v-border)" }}
@@ -2268,7 +2268,6 @@ export default function EditProductPage() {
                                                 );
                                               }
                                             } catch {
-                                              // JSON نامعتبر تا زمان تکمیل ذخیره نمی‌شود.
                                             }
                                           }}
                                         />
@@ -2278,22 +2277,20 @@ export default function EditProductPage() {
                                 </details>
                               ))}
                             </div>
-                          )}
-                        </div>
-                      </details>
-                    ))}
-                  </div>
-                )}
-
+                          )} */}
+                        {/* </div> */}
+                      {/* </details>
+                    ))} */}
+                  {/* </div>)} */}
                 {/* افزودن گروه رنگ */}
-                <button
+                {/* <button
                   type="button"
                   onClick={addColorGroup}
                   className="v-btn v-btn-secondary inline-flex w-full items-center justify-center gap-2 !py-2.5"
                 >
                   <Icon icon="tabler:plus" className="h-4 w-4" />
                   افزودن گروه رنگ
-                </button>
+                </button> */}
               </div>
             </Section>
 

@@ -15,7 +15,7 @@ export default function CompareBar() {
       <div className="bg-white rounded-2xl shadow-xl border border-[var(--dk-border)] px-5 py-3 flex items-center gap-4 pointer-events-auto max-w-md w-full">
         <button
           onClick={clear}
-          className="text-[var(--dk-text-light)] hover:text-red-500 transition shrink-0"
+          className="text-[var(--dk-text-light)] hover:text-[var(--dk-error)] transition shrink-0"
         >
           <FontAwesomeIcon icon={faTimes} className="w-4 h-4" />
         </button>

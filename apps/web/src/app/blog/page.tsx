@@ -72,7 +72,7 @@ return (
   <>
     <main className="min-h-screen bg-[var(--dk-bg)]">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[var(--dk-primary-dark)] via-[var(--dk-primary)] to-[#172554] text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[var(--dk-primary-dark)] via-[var(--dk-primary)] to-[var(--dk-secondary)] text-white">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute -top-32 -right-20 h-96 w-96 rounded-full border-[40px] border-white" />
           <div className="absolute -bottom-48 -left-20 h-96 w-96 rounded-full border-[40px] border-white" />

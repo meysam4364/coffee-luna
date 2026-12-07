@@ -299,11 +299,11 @@ if (active) {
 
       <main
         dir="rtl"
-        className="min-h-screen bg-[#f7f8fa] text-gray-800"
+        className="min-h-screen bg-[var(--dk-bg)] text-[var(--dk-text)]"
       >
         <div className="mx-auto max-w-[1320px] px-4 pb-14 pt-5 sm:px-6 lg:px-8">
           <nav className="mb-6 flex items-center gap-2 text-xs text-gray-500 sm:text-sm">
-            <Link href="/" className="hover:text-rose-600">
+            <Link href="/" className="hover:text-[var(--dk-primary)]">
               صفحه اصلی
             </Link>
             <span>/</span>
@@ -313,13 +313,13 @@ if (active) {
           </nav>
 
           {/* سربرگ */}
-          <section className="relative mb-8 overflow-hidden rounded-[28px] bg-gradient-to-l from-rose-100 via-white to-white px-5 py-8 sm:px-9 sm:py-10">
-            <div className="pointer-events-none absolute -left-16 -top-20 h-64 w-64 rounded-full bg-rose-200/50 blur-3xl" />
+          <section className="relative mb-8 overflow-hidden rounded-[28px] bg-gradient-to-l from-[color-mix(in_srgb,var(--dk-primary)_12%,white)] via-white to-white px-5 py-8 sm:px-9 sm:py-10">
+            <div className="pointer-events-none absolute -left-16 -top-20 h-64 w-64 rounded-full bg-[color-mix(in_srgb,var(--dk-primary)_15%,transparent)] blur-3xl" />
 
             <div className="relative flex flex-col justify-between gap-7 md:flex-row md:items-center">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-rose-100 bg-white px-3 py-2 text-xs font-bold text-rose-600">
-                  <span className="h-2 w-2 rounded-full bg-rose-500" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--dk-primary)_20%,white)] bg-white px-3 py-2 text-xs font-bold text-[var(--dk-primary)]">
+                  <span className="h-2 w-2 rounded-full bg-[var(--dk-primary)]" />
                   راهنمای خرید
                 </span>
 
@@ -381,14 +381,14 @@ if (active) {
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="جست‌وجوی دسته یا زیر‌دسته..."
                   aria-label="جست‌وجوی دسته‌بندی"
-                  className="w-full rounded-2xl border border-gray-200 bg-white py-3.5 pl-4 pr-12 text-sm outline-none transition placeholder:text-gray-400 focus:border-rose-300 focus:ring-4 focus:ring-rose-100"
+                  className="w-full rounded-2xl border border-gray-200 bg-white py-3.5 pl-4 pr-12 text-sm outline-none transition placeholder:text-gray-400 focus:border-[var(--dk-primary)] focus:ring-4 focus:ring-[color-mix(in_srgb,var(--dk-primary)_15%,white)]"
                 />
 
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch("")}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-rose-600"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[var(--dk-primary)]"
                   >
                     پاک کردن
                   </button>
@@ -428,7 +428,7 @@ if (active) {
                 <button
                   type="button"
                   onClick={() => window.location.reload()}
-                  className="mt-5 rounded-xl bg-rose-600 px-5 py-3 text-sm font-bold text-white hover:bg-rose-700"
+                  className="mt-5 rounded-xl bg-[var(--dk-primary)] px-5 py-3 text-sm font-bold text-white hover:bg-[var(--dk-primary-dark)]"
                 >
                   تلاش مجدد
                 </button>
@@ -445,7 +445,7 @@ if (active) {
                 <button
                   type="button"
                   onClick={() => setSearch("")}
-                  className="mt-4 text-sm font-bold text-rose-600"
+                  className="mt-4 text-sm font-bold text-[var(--dk-primary)]"
                 >
                   نمایش همه دسته‌ها
                 </button>
@@ -468,7 +468,7 @@ if (active) {
                     return (
                       <article
                         key={category.id}
-                        className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-gray-200/80 bg-white transition duration-300 hover:-translate-y-1 hover:border-rose-200 hover:shadow-xl hover:shadow-gray-200/60"
+                        className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-gray-200/80 bg-white transition duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--dk-primary)_30%,white)] hover:shadow-xl hover:shadow-gray-200/60"
                       >
                         {/* والد */}
                         <div className="flex items-center gap-4 p-5">
@@ -477,7 +477,7 @@ if (active) {
                             aria-label={`مشاهده ${category.name}`}
                             className={`flex h-[76px] w-[76px] shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${
                               accents[index % accents.length]
-                            } text-rose-700 transition group-hover:scale-[1.03]`}
+                            } text-[var(--dk-primary)] transition group-hover:scale-[1.03]`}
                           >
                             {category.image ? (
                               <img
@@ -494,7 +494,7 @@ if (active) {
                           <div className="min-w-0 flex-1">
                             <Link
                               href={`/category/${category.id}`}
-                              className="line-clamp-2 text-base font-black leading-7 text-gray-900 transition hover:text-rose-600 sm:text-lg"
+                              className="line-clamp-2 text-base font-black leading-7 text-gray-900 transition hover:text-[var(--dk-primary)] sm:text-lg"
                             >
                               {category.name}
                             </Link>
@@ -528,7 +528,7 @@ if (active) {
 
                             <Link
                               href={`/category/${category.id}`}
-                              className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-rose-600 hover:text-rose-700"
+                              className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[var(--dk-primary)] hover:text-[var(--dk-primary-dark)]"
                             >
                               مشاهده همه
                               <ArrowIcon />
@@ -542,7 +542,7 @@ if (active) {
                                   <Link
                                     key={child.id}
                                     href={`/category/${child.id}`}
-                                    className="max-w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+                                    className="max-w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-600 transition hover:border-[color-mix(in_srgb,var(--dk-primary)_30%,white)] hover:bg-[color-mix(in_srgb,var(--dk-primary)_7%,white)] hover:text-[var(--dk-primary)]"
                                   >
                                     <span className="line-clamp-1">
                                       {child.name}
@@ -555,7 +555,7 @@ if (active) {
                                 <button
                                   type="button"
                                   onClick={() => toggleExpanded(category.id)}
-                                  className="mt-3 inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold text-rose-600 transition hover:bg-rose-50"
+                                  className="mt-3 inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold text-[var(--dk-primary)] transition hover:bg-[color-mix(in_srgb,var(--dk-primary)_7%,white)]"
                                 >
                                   {expanded
                                     ? "نمایش کمتر"
@@ -567,7 +567,7 @@ if (active) {
                           ) : (
                             <Link
                               href={`/category/${category.id}`}
-                              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-600 transition hover:border-rose-200 hover:text-rose-600"
+                              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-600 transition hover:border-[color-mix(in_srgb,var(--dk-primary)_30%,white)] hover:text-[var(--dk-primary)]"
                             >
                               مشاهده محصولات
                               <ArrowIcon />

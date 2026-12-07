@@ -190,62 +190,64 @@ it("rejects a JSON response without a valid message ID", () => {
 
 
   describe("Customer Club SMS test", () => {
+    const phone = "09123456789";
+    const message = "پیام آزمایشی باشگاه مشتریان";
+
+    beforeEach(() => {
+      (service as any).configService.get = jest.fn((key: string) => {
+        const values: Record<string, string> = {
+          CUSTOMER_CLUB_SMS_TEST_ENABLED: "true",
+          SMS_PROVIDER: "console",
+        };
+        return values[key];
+      });
+    });
+
     it("rejects when the test flag is disabled", async () => {
       (service as any).configService.get = jest.fn((key: string) =>
         key === "CUSTOMER_CLUB_SMS_TEST_ENABLED" ? "false" : undefined,
       );
 
-      await expect(service.sendCustomerClubTestSms()).rejects.toThrow(
-        "Customer Club SMS test is disabled.",
-      );
+      await expect(
+        service.sendCustomerClubTestSms(phone, message),
+      ).rejects.toThrow("ارسال پیامک آزمایشی غیرفعال است.");
 
       expect(fetchSpy).not.toHaveBeenCalled();
     });
 
-    it("rejects when Melipayamak is not the active provider", async () => {
-      (service as any).configService.get = jest.fn((key: string) => {
-        const values: Record<string, string> = {
-          CUSTOMER_CLUB_SMS_TEST_ENABLED: "true",
-          CUSTOMER_CLUB_SMS_TEST_PHONE: "09123456789",
-          SMS_PROVIDER: "console",
-        };
-        return values[key];
-      });
-
-      await expect(service.sendCustomerClubTestSms()).rejects.toThrow(
-        "Customer Club SMS test requires Melipayamak as the active provider.",
-      );
-
-      expect(fetchSpy).not.toHaveBeenCalled();
+    it("rejects an invalid phone number", async () => {
+      await expect(
+        service.sendCustomerClubTestSms("invalid-phone", message),
+      ).rejects.toThrow("شماره موبایل معتبر نیست.");
     });
 
-    it("sends only the fixed message to the configured test phone", async () => {
-      (service as any).configService.get = jest.fn((key: string) => {
-        const values: Record<string, string> = {
-          CUSTOMER_CLUB_SMS_TEST_ENABLED: "true",
-          CUSTOMER_CLUB_SMS_TEST_PHONE: "09123456789",
-          SMS_PROVIDER: "melipayamak",
-        };
-        return values[key];
-      });
+    it("rejects an empty message", async () => {
+      await expect(
+        service.sendCustomerClubTestSms(phone, "   "),
+      ).rejects.toThrow("متن پیامک را وارد کنید.");
+    });
 
-      const sendSpy = jest
-        .spyOn(service as any, "sendMelipayamak")
+    it("rejects a message longer than 1000 characters", async () => {
+      await expect(
+        service.sendCustomerClubTestSms(phone, "a".repeat(1001)),
+      ).rejects.toThrow("متن پیامک نباید بیشتر از ۱۰۰۰ کاراکتر باشد.");
+    });
+
+    it("sends the supplied phone and message through the active provider", async () => {
+      const sendRawSpy = jest
+        .spyOn(service as any, "sendRaw")
         .mockResolvedValue(undefined);
 
-      await expect(service.sendCustomerClubTestSms()).resolves.toEqual({
+      await expect(
+        service.sendCustomerClubTestSms(phone, message),
+      ).resolves.toEqual({
         accepted: true,
-        provider: "melipayamak",
+        provider: "console",
       });
 
-      expect(sendSpy).toHaveBeenCalledTimes(1);
-      expect(sendSpy).toHaveBeenCalledWith(
-        "09123456789",
-        "Atlas Shop Customer Club SMS test. No action is required.",
-      );
+      expect(sendRawSpy).toHaveBeenCalledTimes(1);
+      expect(sendRawSpy).toHaveBeenCalledWith(phone, message);
       expect(fetchSpy).not.toHaveBeenCalled();
     });
   });
-
-
 });

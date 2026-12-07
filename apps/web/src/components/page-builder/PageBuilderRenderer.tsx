@@ -79,6 +79,7 @@ export default function PageBuilderRenderer({
     "--pb-success": colors.success || "#28C76F",
     "--pb-error": colors.error || "#FF4C51",
     "--pb-warning": colors.warning || "#FF9F43",
+"--pb-border": "#e0e0e6",
   } as React.CSSProperties;
 
   return (

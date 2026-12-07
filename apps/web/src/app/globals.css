@@ -29,15 +29,37 @@
 /* Theme Variables */
 :root {
   --dk-primary: #ef4056;
-  --dk-primary-dark: #d8364a;
+  --dk-primary-dark: color-mix(in srgb, var(--dk-primary) 85%, black);
+
   --dk-secondary: #19bfd3;
+
   --dk-bg: #f5f5f5;
   --dk-card: #ffffff;
+
   --dk-text: #3f3f3f;
   --dk-text-light: #81858b;
+
   --dk-border: #e0e0e6;
+
+  /* Semantic colors */
+  --dk-success: #28c76f;
+  --dk-error: #ff4c51;
+  --dk-warning: #ff9f43;
+
+  /* Special-purpose colors */
   --dk-amazing: #e53e3e;
   --dk-gold: #f9a825;
+
+  /* Page Builder */
+  --pb-primary: var(--dk-primary);
+  --pb-secondary: var(--dk-secondary);
+  --pb-text: var(--dk-text);
+  --pb-bg: var(--dk-bg);
+  --pb-muted: var(--dk-text-light);
+  --pb-border: var(--dk-border);
+  --pb-success: var(--dk-success);
+  --pb-error: var(--dk-error);
+  --pb-warning: var(--dk-warning);
 }
 
 /* Global Styles */

@@ -53,15 +53,15 @@ export default function DiscountCountdown({
     value.toString().padStart(2, "0");
 
   return (
-    <div className="mt-3 rounded-xl bg-red-50 border border-red-100 px-3 py-2">
+    <div className="mt-3 rounded-xl border border-[color-mix(in_srgb,var(--dk-primary)_20%,white)] bg-[color-mix(in_srgb,var(--dk-primary)_6%,white)] px-3 py-2">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-xs text-red-600">
+        <span className="text-xs text-[var(--dk-primary)]">
           زمان باقی‌مانده تخفیف
         </span>
 
         <div
           dir="ltr"
-          className="flex items-center gap-1 font-mono font-bold text-red-600"
+          className="flex items-center gap-1 font-mono font-bold text-[var(--dk-primary)]"
         >
           {remaining.days > 0 && (
             <>

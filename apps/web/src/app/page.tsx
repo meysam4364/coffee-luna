@@ -675,7 +675,7 @@ useEffect(() => {
           {/* All Products */}
           <Link
             href="/products"
-            className="group flex shrink-0 items-center gap-1 rounded-full border border-white/25 bg-white/10 px-2.5 py-1.5 text-[9px] font-medium backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white hover:text-red-600 md:gap-1.5 md:px-4 md:py-2 md:text-[11px]"
+            className="group flex shrink-0 items-center gap-1 rounded-full border border-white/25 bg-white/10 px-2.5 py-1.5 text-[9px] font-medium backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white hover:text-[var(--dk-primary)] md:gap-1.5 md:px-4 md:py-2 md:text-[11px]"
             style={{
               color: amazingDesign.amazing_text_color,
             }}
@@ -742,7 +742,7 @@ useEffect(() => {
 
                   {/* Limited Offer Badge */}
                   {hasDiscount && (
-                    <span className="absolute right-1.5 top-8 flex items-center gap-1 rounded-full bg-white/90 px-1.5 py-1 text-[7px] font-medium text-red-600 shadow-sm backdrop-blur-sm md:right-2 md:top-10 md:px-2 md:text-[8px]">
+                    <span className="absolute right-1.5 top-8 flex items-center gap-1 rounded-full bg-white/90 px-1.5 py-1 text-[7px] font-medium text-[var(--dk-primary)] shadow-sm backdrop-blur-sm md:right-2 md:top-10 md:px-2 md:text-[8px]">
                       <FontAwesomeIcon
                         icon={faBolt}
                         className="text-[7px] md:text-[8px]"
@@ -753,7 +753,7 @@ useEffect(() => {
                 </div>
 
                 {/* Title */}
-                <h4 className="min-h-[36px] line-clamp-2 text-[11px] font-semibold leading-[18px] text-gray-800 transition-colors group-hover:text-red-600 md:min-h-[42px] md:text-[12px] md:leading-5">
+                <h4 className="min-h-[36px] line-clamp-2 text-[11px] font-semibold leading-[18px] text-gray-800 transition-colors group-hover:text-[var(--dk-primary)] md:min-h-[42px] md:text-[12px] md:leading-5">
                   {p.title}
                 </h4>
 
@@ -797,7 +797,7 @@ useEffect(() => {
                 )}
 
                 {/* Hover Arrow */}
-                <div className="absolute bottom-3 left-3 flex h-6 w-6 translate-x-1 items-center justify-center rounded-full bg-red-50 text-red-600 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100">
+                <div className="absolute bottom-3 left-3 flex h-6 w-6 translate-x-1 items-center justify-center rounded-full bg-red-50 text-[var(--dk-primary)] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100">
                   <Icon
                     icon="tabler:arrow-left"
                     className="h-3.5 w-3.5"
@@ -1088,11 +1088,11 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
     key={sec.categoryId ?? i}
     className="dk-container !mt-6 md:!mt-10 pb-8"
   >
-    <div className="relative overflow-hidden rounded-3xl border border-red-100 bg-gradient-to-br from-white via-white to-red-50/60 shadow-[0_8px_30px_rgba(0,0,0,0.05)]">
+    <div className="relative overflow-hidden rounded-3xl border border-[var(--dk-primary)]/15 bg-gradient-to-br from-white via-white to-[var(--dk-primary)]/5 shadow-[0_8px_30px_rgba(0,0,0,0.05)]">
 
       {/* Decorative background */}
-      <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-red-200/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-rose-200/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[var(--dk-primary)]/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[var(--dk-primary)]/10 blur-3xl" />
 
       <div className="relative z-10 p-4 md:p-6">
 
@@ -1102,7 +1102,7 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
           <div className="flex items-center gap-2.5">
 
             {/* Icon */}
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-rose-500 text-white shadow-md shadow-red-200">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--dk-primary)] to-[var(--dk-primary)] text-white shadow-md shadow-red-200">
               <Icon
                 icon="solar:shop-2-bold"
                 className="text-lg"
@@ -1123,7 +1123,7 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
 
           <Link
             href="/products"
-            className="group flex items-center gap-1 rounded-full border border-red-100 bg-white px-3 py-1.5 text-[10px] font-medium text-red-600 shadow-sm transition hover:border-red-200 hover:bg-red-50 md:px-4 md:py-2 md:text-xs"
+            className="group flex items-center gap-1 rounded-full border border-[var(--dk-primary)]/15 bg-white px-3 py-1.5 text-[10px] font-medium text-[var(--dk-primary)] shadow-sm transition hover:border-[var(--dk-primary)]/30 hover:bg-[var(--dk-primary)]/5 md:px-4 md:py-2 md:text-xs"
           >
             مشاهده همه
 
@@ -1189,9 +1189,9 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
 
 
         {/* Footer */}
-        <div className="mt-5 flex items-center justify-center gap-2 border-t border-red-100/70 pt-4">
+        <div className="mt-5 flex items-center justify-center gap-2 border-t border-[var(--dk-primary)]/15/70 pt-4">
 
-          <span className="text-[10px] text-red-300">
+          <span className="text-[10px] text-[var(--dk-primary)]">
             ✦
           </span>
 
@@ -1199,7 +1199,7 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
             محصولات منتخب فروشگاه
           </span>
 
-          <span className="text-[10px] text-red-300">
+          <span className="text-[10px] text-[var(--dk-primary)]">
             ✦
           </span>
 
@@ -1216,11 +1216,11 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
 {recommended.length > 0 && (
   <section className="dk-container !mt-12 md:!mt-10 pb-8">
 
-    <div className="relative overflow-hidden rounded-3xl border border-red-100 bg-gradient-to-br from-white via-white to-red-50/60 shadow-[0_8px_30px_rgba(0,0,0,0.05)]">
+    <div className="relative overflow-hidden rounded-3xl border border-[var(--dk-primary)]/15 bg-gradient-to-br from-white via-white to-[var(--dk-primary)]/5 shadow-[0_8px_30px_rgba(0,0,0,0.05)]">
 
       {/* Decorative background */}
-      <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-red-200/30 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-rose-200/25 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[var(--dk-primary)]/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[var(--dk-primary)]/10 blur-3xl" />
 
       <div className="relative z-10 p-4 md:p-6">
 
@@ -1229,7 +1229,7 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
           <div>
             <div className="flex items-center gap-2.5">
 
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-rose-500 text-white shadow-md shadow-red-200">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--dk-primary)] to-[var(--dk-primary)] text-white shadow-md shadow-red-200">
                 ✨
               </div>
 
@@ -1248,7 +1248,7 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
 
           <Link
             href="/products?sort=top_rated"
-            className="group flex items-center gap-1 rounded-full border border-red-100 bg-white px-3 py-1.5 text-[10px] font-medium text-red-600 shadow-sm transition hover:border-red-200 hover:bg-red-50 md:px-4 md:py-2 md:text-xs"
+            className="group flex items-center gap-1 rounded-full border border-[var(--dk-primary)]/15 bg-white px-3 py-1.5 text-[10px] font-medium text-[var(--dk-primary)] shadow-sm transition hover:border-[var(--dk-primary)]/30 hover:bg-[var(--dk-primary)]/5 md:px-4 md:py-2 md:text-xs"
           >
             مشاهده همه
             <span className="transition-transform group-hover:-translate-x-0.5">
@@ -1301,7 +1301,7 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
                   shadow-[0_2px_10px_rgba(0,0,0,0.035)]
                   transition-all duration-300
                   hover:-translate-y-1
-                  hover:border-red-100
+                  hover:border-[var(--dk-primary)]/15
                   hover:shadow-[0_10px_25px_rgba(220,38,38,0.10)]
                   ${index === 0 ? "md:col-span-2 md:row-span-2 md:p-3" : ""}
                 `}
@@ -1330,7 +1330,7 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
                 <h4
                   className={`
                     mt-2 line-clamp-2 leading-5 text-zinc-700
-                    transition-colors group-hover:text-red-600
+                    transition-colors group-hover:text-[var(--dk-primary)]
                     ${
                       index === 0
                         ? "text-xs font-semibold md:text-sm"
@@ -1379,7 +1379,7 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
                 </div>
 
                 {/* Red accent */}
-                <div className="mt-2 h-0.5 w-0 rounded-full bg-gradient-to-r from-red-600 to-rose-500 transition-all duration-300 group-hover:w-1/3" />
+                <div className="mt-2 h-0.5 w-0 rounded-full bg-gradient-to-r from-[var(--dk-primary)] to-[var(--dk-primary)] transition-all duration-300 group-hover:w-1/3" />
 
               </Link>
             );
@@ -1388,8 +1388,8 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
         </div>
 
         {/* Footer */}
-        <div className="mt-5 flex items-center justify-center gap-2 border-t border-red-100/70 pt-4">
-          <span className="text-[10px] text-red-300">
+        <div className="mt-5 flex items-center justify-center gap-2 border-t border-[var(--dk-primary)]/15/70 pt-4">
+          <span className="text-[10px] text-[var(--dk-primary)]">
             ✦
           </span>
 
@@ -1397,7 +1397,7 @@ className="relative h-30 sm:h-36 md:h-60 rounded-xl md:rounded-3xl overflow-hidd
             بر اساس محصولات محبوب و امتیاز کاربران
           </span>
 
-          <span className="text-[10px] text-red-300">
+          <span className="text-[10px] text-[var(--dk-primary)]">
             ✦
           </span>
         </div>

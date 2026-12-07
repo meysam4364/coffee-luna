@@ -112,7 +112,7 @@ export default function WalletPage() {
         <div
           className="dk-card p-6 mb-6 text-center"
           style={{
-            background: "linear-gradient(135deg, var(--dk-primary), #5a4bd1)",
+            background: "linear-gradient(135deg, var(--dk-primary), var(--dk-secondary))",
             color: "white",
           }}
         >

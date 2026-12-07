@@ -243,7 +243,7 @@ export default function ProductCard({
         >
           <FontAwesomeIcon
             icon={wishlisted ? faHeartSolid : faHeartRegular}
-            className={wishlisted ? "text-red-500" : "text-gray-400"}
+            className={wishlisted ? "text-[var(--dk-primary)]" : "text-gray-400"}
           />
         </button>
       )}

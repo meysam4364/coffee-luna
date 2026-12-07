@@ -53,7 +53,7 @@ export default function WishlistPage() {
         </nav>
 
         <div className="flex items-center gap-2 mb-6">
-          <FontAwesomeIcon icon={faHeart} className="text-red-500" />
+          <FontAwesomeIcon icon={faHeart} className="text-[var(--dk-primary)]" />
           <h1 className="text-xl font-bold">علاقه‌مندی‌ها</h1>
         </div>
 

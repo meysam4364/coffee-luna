@@ -22,7 +22,7 @@ type Product = {
   sizeGuide: SizeGuide | null;
 };
 
-const defaultColumns = ["سایز", "دور سینه", "دور کمر", "قد"];
+const defaultColumns = ["سایز", "دور سینه", "دور کمر", "راهنمای 1"];
 const defaultRows = [
   ["S", "", "", ""],
   ["M", "", "", ""],
@@ -36,7 +36,7 @@ export default function SizeGuideEditorPage() {
   const productId = String(params.productId);
 
   const [product, setProduct] = useState<Product | null>(null);
-  const [title, setTitle] = useState("راهنمای سایزبندی");
+  const [title, setTitle] = useState("جدول راهنما");
   const [columns, setColumns] = useState<string[]>(defaultColumns);
   const [rows, setRows] = useState<string[][]>(defaultRows);
   const [isActive, setIsActive] = useState(true);
@@ -59,7 +59,7 @@ export default function SizeGuideEditorPage() {
       setProduct(result);
 
       if (result.sizeGuide) {
-        setTitle(result.sizeGuide.title || "راهنمای سایزبندی");
+        setTitle(result.sizeGuide.title || "جدول راهنما");
         setColumns(result.sizeGuide.columns || []);
         setRows(result.sizeGuide.rows || []);
         setIsActive(result.sizeGuide.isActive);
@@ -173,13 +173,13 @@ export default function SizeGuideEditorPage() {
         isActive,
       });
 
-      setSuccess("راهنمای سایزبندی با موفقیت ذخیره شد");
+      setSuccess("جدول راهنما با موفقیت ذخیره شد");
       await loadData();
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
-          : "ذخیره راهنمای سایزبندی ناموفق بود"
+          : "ذخیره جدول راهنما ناموفق بود"
       );
     } finally {
       setSaving(false);
@@ -189,7 +189,7 @@ export default function SizeGuideEditorPage() {
   const deleteGuide = async () => {
     if (
       !window.confirm(
-        "آیا از حذف کامل راهنمای سایزبندی این محصول مطمئن هستید؟"
+        "آیا از حذف کامل جدول راهنمای این محصول مطمئن هستید؟"
       )
     ) {
       return;
@@ -206,7 +206,7 @@ export default function SizeGuideEditorPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "حذف راهنمای سایزبندی ناموفق بود"
+          : "حذف جدول راهنما ناموفق بود"
       );
     } finally {
       setDeleting(false);
@@ -255,11 +255,11 @@ export default function SizeGuideEditorPage() {
             className="mb-3 inline-flex items-center gap-2 text-sm text-[var(--v-text)] opacity-70 hover:opacity-100"
           >
             <Icon icon="mdi:arrow-right" />
-            بازگشت به راهنمای سایزبندی
+            بازگشت به جدول راهنما
           </Link>
 
           <h1 className="text-xl font-bold text-[var(--v-text)]">
-            ویرایش راهنمای سایزبندی
+            ویرایش جدول راهنما
           </h1>
 
           <p className="mt-2 text-sm text-[var(--v-text)] opacity-70">
@@ -299,7 +299,7 @@ export default function SizeGuideEditorPage() {
 
         <div>
           <label className="mb-2 block text-sm text-[var(--v-text)]">
-            عنوان راهنمای سایزبندی
+            عنوان جدول راهنما
           </label>
 
           <input
@@ -318,7 +318,7 @@ export default function SizeGuideEditorPage() {
             className="h-4 w-4 accent-[var(--v-primary)]"
           />
           <span className="text-sm text-[var(--v-text)]">
-            نمایش راهنمای سایزبندی در فروشگاه
+            نمایش جدول راهنما در فروشگاه
           </span>
         </label>
       </section>
@@ -561,7 +561,7 @@ export default function SizeGuideEditorPage() {
           ) : (
             <Icon icon="mdi:content-save-outline" />
           )}
-          {saving ? "در حال ذخیره..." : "ذخیره راهنمای سایزبندی"}
+          {saving ? "در حال ذخیره..." : "ذخیره جدول راهنما"}
         </button>
       </div>
     </div>

@@ -277,7 +277,7 @@ function FooterColumn({
 }) {
   return (
     <div className="min-w-0">
-      <h3 className="relative mb-2.5 pb-1.5 text-[12px] font-extrabold text-gray-900 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-6 after:rounded-full after:bg-red-600">
+      <h3 className="relative mb-2.5 pb-1.5 text-[12px] font-extrabold text-[var(--dk-text)] after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-6 after:rounded-full after:bg-[var(--dk-primary)]">
         {title}
       </h3>
       {children}
@@ -292,7 +292,7 @@ function FooterLinks({ links }: { links: FooterLink[] }) {
         <li key={`${link.href}-${index}`}>
           <Link
             href={link.href || "#"}
-            className="inline-block text-[11px] leading-5 text-gray-500 transition-all hover:translate-x-[-2px] hover:text-red-700"
+            className="inline-block text-[11px] leading-5 text-gray-500 transition-all hover:translate-x-[-2px] hover:text-[var(--dk-primary)]"
           >
             {link.label}
           </Link>
@@ -449,7 +449,7 @@ socialRubika:
   return (
     <footer
       dir="rtl"
-      className="mt-4 border-t border-gray-200 bg-white text-gray-700"
+      className="mt-4 border-t border-[var(--dk-border)] bg-[var(--dk-card)] text-[var(--dk-text)]"
     >
       <div className="mx-auto max-w-[1400px] px-4 py-3 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-x-5 gap-y-4 md:grid-cols-4 md:gap-x-7">
@@ -464,7 +464,7 @@ socialRubika:
                       <li key={category.id}>
                         <Link
                           href={`/category/${category.id}`}
-                          className="text-[11px] leading-5 text-gray-600 transition-colors hover:text-red-700"
+                          className="text-[11px] leading-5 text-gray-600 transition-colors hover:text-[var(--dk-primary)]"
                         >
                           {category.name}
                         </Link>
@@ -476,7 +476,7 @@ socialRubika:
                                 <li key={child.id}>
                                   <Link
                                     href={`/category/${child.id}`}
-                                    className="text-[10px] leading-4 text-gray-400 transition-colors hover:text-red-600"
+                                    className="text-[10px] leading-4 text-gray-400 transition-colors hover:text-[var(--dk-primary)]"
                                   >
                                     {child.name}
                                   </Link>
@@ -497,7 +497,7 @@ socialRubika:
 
             <Link
               href="/category"
-              className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-red-700 hover:text-red-800"
+              className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-[var(--dk-primary)] hover:opacity-75"
             >
               مشاهده همه دسته‌بندی‌ها
               <span>←</span>
@@ -514,7 +514,7 @@ socialRubika:
             <div className="space-y-1.5">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 text-[13px] font-black text-gray-900 transition-colors hover:text-red-700"
+                className="inline-flex items-center gap-2 text-[13px] font-black text-[var(--dk-text)] transition-colors hover:text-[var(--dk-primary)]"
               >
                 {config.shopLogo && (
                   <img
@@ -539,7 +539,7 @@ socialRubika:
             <div className="space-y-1.5">
               {config.contactAddress && (
                 <div className="flex items-start gap-1.5">
-                  <span className="mt-0.5 text-xs text-red-600">⌖</span>
+                  <span className="mt-0.5 text-xs text-[var(--dk-primary)]">⌖</span>
                   <p className="text-[11px] leading-5 text-gray-500">
                     {config.contactAddress}
                   </p>
@@ -548,11 +548,11 @@ socialRubika:
 
               {config.contactPhone && (
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs text-red-600">☎</span>
+                  <span className="text-xs text-[var(--dk-primary)]">☎</span>
                   <a
                     href={`tel:${config.contactPhone}`}
                     dir="ltr"
-                    className="text-[11px] text-gray-500 transition-colors hover:text-red-700"
+                    className="text-[11px] text-gray-500 transition-colors hover:text-[var(--dk-primary)]"
                   >
                     {config.contactPhone}
                   </a>
@@ -561,11 +561,11 @@ socialRubika:
 
               {config.contactEmail && (
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs text-red-600">✉</span>
+                  <span className="text-xs text-[var(--dk-primary)]">✉</span>
                   <a
                     href={`mailto:${config.contactEmail}`}
                     dir="ltr"
-                    className="break-all text-[11px] text-gray-500 transition-colors hover:text-red-700"
+                    className="break-all text-[11px] text-gray-500 transition-colors hover:text-[var(--dk-primary)]"
                   >
                     {config.contactEmail}
                   </a>
@@ -582,7 +582,7 @@ socialRubika:
         rel="noopener noreferrer"
         aria-label={social.label}
         title={social.label}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-red-700 transition-colors hover:bg-red-700 hover:text-white"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-[var(--dk-primary)] transition-colors hover:bg-[var(--dk-primary)] hover:text-white"
       >
         <SocialIcon id={social.id} />
       </a>
@@ -598,7 +598,7 @@ socialRubika:
       href={config.enamadLink || "#"}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex h-16 w-16 items-center justify-center rounded-lg border border-gray-200 bg-white p-1.5 transition hover:border-red-300 hover:shadow-sm"
+      className="inline-flex h-16 w-16 items-center justify-center rounded-lg border border-gray-200 bg-white p-1.5 transition hover:border-[var(--dk-primary)] hover:shadow-sm"
     >
       <img
         src={config.enamadImage}
@@ -619,7 +619,7 @@ socialRubika:
     rel="noopener noreferrer"
     title="استعلام نشان اعتماد زیبال"
     aria-label="استعلام نشان اعتماد زیبال"
-    className="inline-flex h-16 w-16 items-center justify-center rounded-lg border border-gray-200 bg-white p-1.5 transition hover:border-red-300 hover:shadow-sm"
+    className="inline-flex h-16 w-16 items-center justify-center rounded-lg border border-gray-200 bg-white p-1.5 transition hover:border-[var(--dk-primary)] hover:shadow-sm"
   >
     <img
       src="https://zibal.ir/trust/assets/1.png"

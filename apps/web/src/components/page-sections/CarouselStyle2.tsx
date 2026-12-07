@@ -157,7 +157,7 @@ export default function CarouselStyle2({ title, subtitle, blocks }: Props) {
                   <span
                     className="absolute top-2 right-2 text-xs font-bold px-2 py-1 rounded-md shadow-sm"
                     style={{
-                      background: block.badgeColor || "#ef4056",
+                      background: block.badgeColor || "var(--dk-primary)",
                       color: "#fff",
                     }}
                   >

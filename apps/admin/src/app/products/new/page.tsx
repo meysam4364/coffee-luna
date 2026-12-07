@@ -148,11 +148,13 @@ function Field({
 
 function Section({
   title,
+  subtitle,
   icon,
   description,
   children,
 }: {
   title: string;
+  subtitle?: string;
   icon: string;
   description?: string;
   children: ReactNode;
@@ -254,6 +256,24 @@ export default function NewProductPage() {
     () => (form.description.match(/<img\b/gi) || []).length,
     [form.description],
   );
+
+   const handleDiscountPercentChange = (value: string) => {
+    const originalPrice = Number(form.price) || 0;
+    const percent = Number(value) || 0;
+
+    const validPercent = Math.min(100, Math.max(0, percent));
+
+    const salePrice =
+      originalPrice > 0
+        ? Math.round(originalPrice * (1 - validPercent / 100))
+        : 0;
+
+    setForm((previous) => ({
+      ...previous,
+      discountPercent: value,
+      salePrice: value === "" ? "" : String(salePrice),
+    }));
+  };
   const keywordFound = Boolean(
     form.metaTitle.trim() &&
     descriptionText.toLowerCase().includes(form.metaTitle.trim().toLowerCase()),
@@ -274,7 +294,7 @@ export default function NewProductPage() {
     files.forEach((file) => formData.append("files", file));
 
     try {
-      const response = await fetch(`${API_URL}/upload?sourceType=product`, {
+      const response = await fetch(`${API_URL}/upload/multiple`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${localStorage.getItem("atlas_token") || ""}`,
@@ -642,55 +662,67 @@ export default function NewProductPage() {
             </Section>
 
             <Section
-              title="قیمت و تخفیف"
-              icon="tabler:receipt-2"
-              description="قیمت‌ها را به ریال وارد کنید."
+              title="قیمت‌گذاری و تخفیف"
+              subtitle="قیمت اصلی، قیمت فروش ویژه و بازه زمانی تخفیف"
+              icon="tabler:currency-rial"
             >
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field label="قیمت اصلی (ریال)" required>
                   <input
-                    className={inputClass}
-                    type="number"
-                    min="0"
-                    step="1"
                     required
+                    min="0"
+                    type="number"
+                    className={inputClass}
+                    placeholder="مثلاً 2500000"
                     value={form.price}
                     onChange={(e) => updateForm("price", e.target.value)}
-                    placeholder="0"
                   />
                 </Field>
-                <Field
-                  label="قیمت با تخفیف (ریال)"
-                  hint="در صورت نداشتن تخفیف خالی بگذارید."
-                >
-                  <input
-                    className={inputClass}
-                    type="number"
-                    min="0"
-                    step="1"
-                    value={form.salePrice}
-                    onChange={(e) => updateForm("salePrice", e.target.value)}
-                    placeholder="0"
-                  />
-                </Field>
+
                 <Field label="درصد تخفیف">
                   <input
-                    className={inputClass}
-                    type="number"
                     min="0"
                     max="100"
-                    step="1"
+                    type="number"
+                    className={inputClass}
+                    placeholder="مثلاً 8"
                     value={form.discountPercent}
                     onChange={(e) =>
-                      updateForm("discountPercent", e.target.value)
+                      handleDiscountPercentChange(e.target.value)
                     }
-                    placeholder="مثلاً 15"
                   />
                 </Field>
+
+                <div
+                  className="rounded-xl border p-4"
+                  style={{
+                    borderColor: "var(--v-border)",
+                    background: "var(--v-bg)",
+                  }}
+                >
+                  <p
+                    className="text-xs"
+                    style={{ color: "var(--v-text-secondary)" }}
+                  >
+                    قیمت نهایی نمایشی
+                  </p>
+                  <p
+                    className="mt-2 text-lg font-extrabold"
+                    style={{ color: "var(--v-primary)" }}
+                  >
+                    {Number(form.salePrice || form.price || 0).toLocaleString(
+                      "fa-IR",
+                    )}{" "}
+                    ریال
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field label="شروع تخفیف">
                   <input
-                    className={inputClass}
                     type="datetime-local"
+                    className={inputClass}
                     dir="ltr"
                     value={form.discountStartAt}
                     onChange={(e) =>
@@ -698,10 +730,11 @@ export default function NewProductPage() {
                     }
                   />
                 </Field>
+
                 <Field label="پایان تخفیف">
                   <input
-                    className={inputClass}
                     type="datetime-local"
+                    className={inputClass}
                     dir="ltr"
                     value={form.discountEndAt}
                     onChange={(e) =>
@@ -717,7 +750,7 @@ export default function NewProductPage() {
               icon="tabler:package"
               description="شناسه‌های انبار و محدودیت تعداد سفارش"
             >
-              <div className="rounded-xl border p-4 sm:col-span-2 lg:col-span-3">
+              {/* <div className="rounded-xl border p-4 sm:col-span-2 lg:col-span-3">
                 <label className="flex cursor-pointer items-start gap-3">
                   <input
                     type="checkbox"
@@ -740,7 +773,7 @@ export default function NewProductPage() {
                     </span>
                   </span>
                 </label>
-              </div>
+              </div> */}
 
               {form.trackVariantStock && (
                 <div

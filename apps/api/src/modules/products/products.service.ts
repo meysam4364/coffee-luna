@@ -488,14 +488,20 @@ if (outOfStockSetting?.value === "false") {
       ...rest
     } = dto as any;
 
-    const data: any = {
-      ...rest,
-      slug,
-      discountPercent,
-      images: this.normalizeImages(images),
-      tags: tags || [],
-      relatedProductIds: relatedProductIds || [],
-    };
+  const data: any = {
+  ...rest,
+  slug,
+  discountPercent,
+  discountStartAt: dto.discountStartAt
+    ? new Date(dto.discountStartAt)
+    : null,
+  discountEndAt: dto.discountEndAt
+    ? new Date(dto.discountEndAt)
+    : null,
+  images: this.normalizeImages(images),
+  tags: tags || [],
+  relatedProductIds: relatedProductIds || [],
+};
 
     return this.transform(
       this.prisma.$transaction(async (tx) => {

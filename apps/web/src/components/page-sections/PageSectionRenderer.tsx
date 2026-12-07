@@ -62,7 +62,7 @@ function BannerRenderer({ section }: { section: Section }) {
             <div
               className="w-full h-48 flex items-center justify-center"
               style={{
-                background: "linear-gradient(135deg, #667eea, #764ba2)",
+                background: "linear-gradient(135deg, var(--dk-primary), var(--dk-secondary))",
               }}
             >
               <div className="text-center text-white">

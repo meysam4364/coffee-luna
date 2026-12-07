@@ -159,7 +159,7 @@ export default function SizeGuidePage() {
 
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold">راهنمای سایزبندی</h1>
+              <h1 className="text-2xl font-bold">جدول راهنما</h1>
               <span className="v-badge v-badge-primary">
                 {total.toLocaleString("fa-IR")} محصول
               </span>
@@ -169,7 +169,7 @@ export default function SizeGuidePage() {
               className="text-sm mt-1.5"
               style={{ color: "var(--v-text-secondary)" }}
             >
-              راهنمای سایزبندی محصولات را مدیریت و ویرایش کنید.
+              جدول راهنمای محصولات را مدیریت و ویرایش کنید.
             </p>
           </div>
         </div>
@@ -303,7 +303,7 @@ export default function SizeGuidePage() {
 
           <div>
             <label className="block text-xs font-semibold mb-2">
-              وضعیت راهنمای سایزبندی
+              وضعیت جدول راهنما 
             </label>
 
             <select
@@ -316,7 +316,7 @@ export default function SizeGuidePage() {
               <option value="">همه محصولات</option>
               <option value="active">دارای راهنمای فعال</option>
               <option value="inactive">دارای راهنمای غیرفعال</option>
-              <option value="none">بدون راهنمای سایزبندی</option>
+              <option value="none">بدون جدول راهنما </option>
             </select>
           </div>
         </div>

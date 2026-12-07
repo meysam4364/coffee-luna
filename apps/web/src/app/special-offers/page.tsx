@@ -95,7 +95,7 @@ export default function SpecialOffersPage() {
           className="relative overflow-hidden"
           style={{
             background:
-              "linear-gradient(120deg, var(--dk-primary), #251344 65%, #130d24)",
+              "linear-gradient(120deg, var(--dk-primary), var(--dk-primary-dark) 65%, var(--dk-secondary))",
           }}
         >
           <div className="absolute -top-24 -right-20 w-72 h-72 rounded-full bg-white/5 blur-2xl" />

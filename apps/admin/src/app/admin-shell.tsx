@@ -26,7 +26,7 @@ const menuGroups: MenuGroup[] = [
     children: [
       { label: "همه محصولات", href: "/products" },
       { label: "افزودن محصول", href: "/products/new" },
-      { label: "راهنمای سایزبندی", href: "/size-guide" },
+      { label: "جدول راهنما", href: "/size-guide" },
       { label: "دسته‌بندی‌ها", href: "/categories" },
       { label: "برندها", href: "/brands" },
       { label: "مدیریت موجودی", href: "/inventory" },

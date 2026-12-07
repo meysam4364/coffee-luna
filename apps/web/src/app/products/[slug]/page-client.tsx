@@ -31,6 +31,13 @@ import {
 
 import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
 
+interface ProductSpecification {
+  id: number;
+  name: string;
+  value: string;
+  sortOrder: number;
+}
+
 interface Product {
   id: number;
   title: string;
@@ -54,6 +61,7 @@ interface Product {
   createdAt: string;
   variants?: Variant[];
   attrDefs?: AttrDef[];
+  specifications?: ProductSpecification[];
   minOrderQty?: number;
   maxOrderQty?: number;
   discountStartAt: string | null;
@@ -131,7 +139,7 @@ export default function ProductDetailPage() {
   const [reviewPage, setReviewPage] = useState(1);
   const [reviewTotalPages, setReviewTotalPages] = useState(1);
 const [reviewTab, setReviewTab] = useState<
-  "customer" | "expert" | "description" | "sizeGuide"
+  "customer" | "expert" | "description" | "sizeGuide" | "specifications"
 >("description");
   const [reviews, setReviews] = useState<any[]>([]);
   const [reviewsStats, setReviewsStats] = useState({
@@ -210,7 +218,7 @@ const [reviewTab, setReviewTab] = useState<
 
   api
     .get<PublicSizeGuide>(
-      `/size-guide/public/${encodeURIComponent(String(slug))}`
+      `/size-guide/public/${String(slug)}`
     )
     .then((data) => {
       if (!cancelled && data?.isActive) {
@@ -344,7 +352,11 @@ useEffect(() => {
   };
 
   useEffect(() => {
-  if (!product || reviewTab === "sizeGuide") return;
+  if (
+  !product ||
+  reviewTab === "sizeGuide" ||
+  reviewTab === "specifications"
+) return;
   setReviewLoading(true);
     api
       .get(
@@ -1374,9 +1386,29 @@ const displayStock = selectedVariant?.stock ?? product.stock;
         : "text-[var(--dk-text-light)] hover:text-[var(--dk-text)]"
     }`}
   >
-    راهنمای سایزبندی
+    جدول راهنما
 
     {reviewTab === "sizeGuide" && (
+      <span className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-[var(--dk-primary)]" />
+    )}
+  </button>
+)}
+
+{product.specifications && product.specifications.length > 0 && (
+  <button
+    type="button"
+    onClick={() => {
+      setReviewTab("specifications");
+    }}
+    className={`relative px-5 py-4 text-sm font-bold transition ${
+      reviewTab === "specifications"
+        ? "text-[var(--dk-primary)]"
+        : "text-[var(--dk-text-light)] hover:text-[var(--dk-text)]"
+    }`}
+  >
+    مشخصات فنی
+
+    {reviewTab === "specifications" && (
       <span className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-[var(--dk-primary)]" />
     )}
   </button>
@@ -1436,7 +1468,7 @@ const displayStock = selectedVariant?.stock ?? product.stock;
       </h2>
 
       <p className="mt-2 text-xs md:text-sm text-[var(--dk-text-light)]">
-        برای انتخاب سایز مناسب، جدول زیر را بررسی کنید.
+        برای انتخاب بهتر جدول راهنمای زیر را بررسی کنید.
       </p>
     </div>
 
@@ -1491,6 +1523,37 @@ const displayStock = selectedVariant?.stock ?? product.stock;
         جدول سایزبندی هنوز تکمیل نشده است.
       </div>
     )}
+  </div>
+)}
+
+
+{/* TECHNICAL SPECIFICATIONS */}
+{reviewTab === "specifications" && product.specifications && (
+  <div className="max-w-4xl mx-auto">
+    <h2 className="text-lg md:text-xl font-extrabold mb-6 text-[var(--dk-text)]">
+      مشخصات فنی محصول
+    </h2>
+
+    <div className="overflow-hidden rounded-xl border border-[var(--dk-border)]">
+      <table className="w-full text-sm text-right">
+        <tbody className="divide-y divide-[var(--dk-border)]">
+          {product.specifications.map((specification, index) => (
+            <tr
+              key={specification.id ?? index}
+              className={index % 2 === 0 ? "bg-[var(--dk-bg)]" : "bg-white"}
+            >
+              <th className="w-2/5 px-4 py-4 font-bold text-[var(--dk-text)] align-top">
+                {specification.name}
+              </th>
+
+              <td className="px-4 py-4 text-[var(--dk-text-light)] leading-7">
+                {specification.value}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   </div>
 )}
 

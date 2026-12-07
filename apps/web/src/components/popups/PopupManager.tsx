@@ -141,14 +141,14 @@ return (
           {/* Top Accent */}
           <div
             className="absolute inset-x-0 top-0 z-[2] h-1"
-            style={{ background: "var(--dk-primary, #7c3aed)" }}
+            style={{ background: "var(--dk-primary)" }}
           />
 
           {/* Close Button */}
           <button
             onClick={close}
             aria-label="بستن پنجره"
-            className="absolute left-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/90 text-gray-700 shadow-lg backdrop-blur-md transition-all duration-200 hover:rotate-90 hover:bg-white hover:text-red-500 active:scale-90"
+            className="absolute left-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/90 text-gray-700 shadow-lg backdrop-blur-md transition-all duration-200 hover:rotate-90 hover:bg-white hover:text-[var(--dk-error)] active:scale-90"
           >
             <Icon icon="tabler:x" className="h-5 w-5" />
           </button>
@@ -176,13 +176,13 @@ return (
               <span
                 className="mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold"
                 style={{
-                  background: "color-mix(in srgb, var(--dk-primary, #7c3aed) 10%, white)",
-                  color: "var(--dk-primary, #7c3aed)",
+                  background: "color-mix(in srgb, var(--dk-primary) 10%, white)",
+color: "var(--dk-primary)",
                 }}
               >
                 <span
                   className="h-2 w-2 rounded-full"
-                  style={{ background: "var(--dk-primary, #7c3aed)" }}
+                  style={{ background: "var(--dk-primary)" }}
                 />
                 اطلاعیه ویژه
               </span>
@@ -206,7 +206,7 @@ return (
                 rel="noopener noreferrer"
                 className="group flex w-full items-center justify-center gap-3 rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0"
                 style={{
-                  background: "var(--dk-primary, #7c3aed)",
+                  background: "var(--dk-primary)",
                 }}
               >
                 <span>{current.btnText || "مشاهده جزئیات"}</span>

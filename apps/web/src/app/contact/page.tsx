@@ -167,9 +167,9 @@ return (
             <div
               className="mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold"
               style={{
-                borderColor:"#fecaca",
-                background:"#fff1f2",
-                color: "#dc2626",
+                borderColor:"color-mix(in srgb, var(--dk-primary) 20%, white)",
+                background:"color-mix(in srgb, var(--dk-primary) 5%, white)",
+                color: "var(--dk-primary)",
               }}
             >
               <Icon
@@ -229,9 +229,9 @@ return (
             <div
               className="relative mx-auto aspect-square max-w-[430px] rounded-[40px] p-8 my-8"
               style={{
-                background:"linear-gradient(145deg, #ffffff, #fff1f2)",
-                borderColor:"1px solid #fecaca",
-                boxShadow: "0 30px 80px rgba(220, 38, 38, 0.12)",
+                background:"linear-gradient(145deg, #ffffff, color-mix(in srgb, var(--dk-primary) 5%, white))",
+                borderColor:"1px solid color-mix(in srgb, var(--dk-primary) 20%, white)",
+                boxShadow: "0 30px 80px color-mix(in srgb, var(--dk-primary) 12%, transparent)",
               }}
             >
               <div
@@ -250,8 +250,8 @@ return (
                 <div
                   className="mb-7 flex h-28 w-28 items-center justify-center rounded-[32px]"
                   style={{
-                    background:"#fee2e2",
-                    color: "#dc2626",
+                    background:"color-mix(in srgb, var(--dk-primary) 12%, white)",
+                    color: "var(--dk-primary)",
                   }}
                 >
                   <Icon
@@ -282,8 +282,8 @@ return (
                 <div
                   className="flex h-10 w-10 items-center justify-center rounded-xl"
                   style={{
-                    background:"#fee2e2",
-                    color: "#dc2626",
+                    background:"color-mix(in srgb, var(--dk-primary) 12%, white)",
+                    color: "var(--dk-primary)",
                   }}
                 >
                   <Icon
@@ -349,8 +349,8 @@ return (
             <div
               className="relative mb-6 flex h-14 w-14 items-center justify-center rounded-2xl"
               style={{
-                background:"#fee2e2",
-                color: "#dc2626",
+                background:"color-mix(in srgb, var(--dk-primary) 12%, white)",
+                color: "var(--dk-primary)",
               }}
             >
               <Icon
@@ -386,8 +386,8 @@ return (
             <div
               className="relative mb-6 flex h-14 w-14 items-center justify-center rounded-2xl"
               style={{
-                background:"#fee2e2",
-                color: "#dc2626",
+                background:"color-mix(in srgb, var(--dk-primary) 12%, white)",
+                color: "var(--dk-primary)",
               }}
             >
               <Icon
@@ -440,8 +440,8 @@ return (
             <div
               className="relative mb-6 flex h-14 w-14 items-center justify-center rounded-2xl"
               style={{
-                background:"#fee2e2",
-                color: "#dc2626",
+                background:"color-mix(in srgb, var(--dk-primary) 12%, white)",
+                color: "var(--dk-primary)",
               }}
             >
               <Icon
@@ -494,8 +494,8 @@ return (
             <div
               className="relative mb-6 flex h-14 w-14 items-center justify-center rounded-2xl"
               style={{
-                background:"#fee2e2",
-                color: "#dc2626",
+                background:"color-mix(in srgb, var(--dk-primary) 12%, white)",
+                color: "var(--dk-primary)",
               }}
             >
               <Icon
@@ -540,7 +540,7 @@ return (
           <div
             className="relative overflow-hidden rounded-[32px] p-8 md:p-10"
             style={{
-  background: "linear-gradient(145deg, #dc2626, #991b1b)",
+  background: "linear-gradient(145deg, var(--dk-primary), color-mix(in srgb, var(--dk-primary) 75%, black))",
   color: "#ffffff",
 }}
           >
@@ -618,8 +618,8 @@ return (
               <div
                 className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl"
                 style={{
-                  background: "#fee2e2",
-color: "#dc2626",
+                  background: "color-mix(in srgb, var(--dk-primary) 12%, white)",
+color: "var(--dk-primary)",
                 }}
               >
                 <Icon

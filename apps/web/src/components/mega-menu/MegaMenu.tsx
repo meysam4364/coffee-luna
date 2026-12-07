@@ -315,7 +315,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
           {/* Header */}
           <div className="flex items-center justify-between gap-4 border-b border-slate-100 px-4 py-4 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--dk-primary)_10%,white)] text-[var(--dk-primary)]">
                 <Icon
                   icon="solar:widget-5-bold-duotone"
                   className="h-6 w-6"
@@ -341,7 +341,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                 rounded-xl text-slate-500
                 transition hover:bg-slate-100 hover:text-slate-900
                 focus-visible:outline-none focus-visible:ring-2
-                focus-visible:ring-violet-500
+                focus-visible:ring-focus-visible:ring-[var(--dk-primary)]
               "
             >
               <Icon
@@ -368,10 +368,10 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                       px-3 py-3 text-xs font-semibold lg:px-4 lg:py-4 lg:text-sm
                       transition-colors duration-200
                       focus-visible:outline-none focus-visible:ring-2
-                      focus-visible:ring-inset focus-visible:ring-violet-500
+                      focus-visible:ring-inset focus-visible:ring-focus-visible:ring-[var(--dk-primary)]
                       ${
                         active
-                          ? "text-violet-700"
+                          ? "text-[var(--dk-primary)]"
                           : "text-slate-500 hover:text-slate-900"
                       }
                     `}
@@ -388,7 +388,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                     {tab}
 
                     {active && (
-                      <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-violet-600" />
+                      <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-[var(--dk-primary)]" />
                     )}
                   </button>
                 );
@@ -400,7 +400,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
           {loading ? (
             <div className="flex min-h-[300px] items-center justify-center">
               <div className="flex flex-col items-center gap-3">
-                <span className="h-8 w-8 animate-spin rounded-full border-2 border-violet-100 border-t-violet-600" />
+                <span className="h-8 w-8 animate-spin rounded-full border-2 border-[color-mix(in_srgb,var(--dk-primary)_20%,white)] border-t-[var(--dk-primary)]" />
                 <p className="text-sm text-slate-500">
                   در حال بارگذاری فروشگاه...
                 </p>
@@ -432,17 +432,17 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                             rounded-xl px-3 py-3 text-right text-sm
                             transition-all duration-200
                             focus-visible:outline-none focus-visible:ring-2
-                            focus-visible:ring-violet-500
+                            focus-visible:ring-focus-visible:ring-[var(--dk-primary)]
                             md:w-full
                             ${
                               active
-                                ? "bg-violet-100/80 font-bold text-violet-700 shadow-sm"
+                                ? "bg-[color-mix(in_srgb,var(--dk-primary)_10%,white)] font-bold text-[var(--dk-primary)] shadow-sm"
                                 : "text-slate-600 hover:bg-white hover:text-slate-900"
                             }
                           `}
                         >
                           {active && (
-                            <span className="absolute bottom-2 right-0 top-2 w-[3px] rounded-l-full bg-violet-600" />
+                            <span className="absolute bottom-2 right-0 top-2 w-[3px] rounded-l-full bg-[var(--dk-primary)]" />
                           )}
 
                           <span
@@ -452,8 +452,8 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                               transition-colors
                               ${
                                 active
-                                  ? "bg-white text-violet-600"
-                                  : "bg-white text-slate-500 group-hover:text-violet-600"
+                                  ? "bg-white text-[var(--dk-primary)]"
+                                  : "bg-white text-slate-500 group-hover:text-[var(--dk-primary)]"
                               }
                             `}
                           >
@@ -492,7 +492,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                           group flex shrink-0 items-center gap-3
                           rounded-xl px-3 py-2.5 text-sm
                           text-slate-600 transition
-                          hover:bg-white hover:text-violet-700
+                          hover:bg-white hover:text-[var(--dk-primary)]
                           hover:shadow-sm md:w-full
                         "
                       >
@@ -508,7 +508,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                             "
                           />
                         ) : (
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-100 font-bold text-violet-700">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--dk-primary)_10%,white)] font-bold text-[var(--dk-primary)]">
                             {brand.name?.[0] ?? "؟"}
                           </span>
                         )}
@@ -546,7 +546,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                       <section className="min-w-0 flex-1">
                         <div className="mb-5 flex items-center justify-between gap-3">
                           <div className="min-w-0">
-                            <p className="mb-1 text-xs font-medium text-violet-600">
+                            <p className="mb-1 text-xs font-medium text-[var(--dk-primary)]0">
                               دسته‌بندی محصولات
                             </p>
 
@@ -561,7 +561,8 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                             className="
                               flex shrink-0 items-center gap-1
                               rounded-lg px-3 py-2 text-xs font-bold
-                              text-violet-700 transition hover:bg-violet-50
+                              text-[var(--dk-primary)] transition
+hover:bg-[color-mix(in_srgb,var(--dk-primary)_6%,white)]
                               sm:text-sm
                             "
                           >
@@ -586,10 +587,10 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                                   className="
                                     group mb-2 flex items-start gap-2
                                     text-sm font-bold text-slate-800
-                                    transition hover:text-violet-700
+                                    transition hover:text-[var(--dk-primary)]
                                   "
                                 >
-                                  <span className="mt-0.5 h-4 w-1 shrink-0 rounded-full bg-violet-300 transition group-hover:bg-violet-600" />
+                                  <span className="mt-0.5 h-4 w-1 shrink-0 rounded-full bg-bg-[color-mix(in_srgb,var(--dk-primary)_45%,white)] transition group-hover:bg-[var(--dk-primary)]" />
                                   <span>{child.name}</span>
                                 </Link>
 
@@ -604,7 +605,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                                           onClick={handleClose}
                                           className="
                                             text-xs leading-6 text-slate-500
-                                            transition hover:text-violet-700
+                                            transition hover:text-[var(--dk-primary)]
                                           "
                                         >
                                           {grandchild.name}
@@ -615,7 +616,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                                       <Link
                                         href={`/category/${child.id}`}
                                         onClick={handleClose}
-                                        className="mt-1 text-xs font-semibold text-violet-600 hover:text-violet-800"
+                                        className="mt-1 text-xs font-semibold text-[var(--dk-primary)] hover:text-[var(--dk-primary)]"
                                       >
                                         مشاهده همه موارد
                                       </Link>
@@ -638,7 +639,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                             <Link
                               href={`/category/${selectedCategory.id}`}
                               onClick={handleClose}
-                              className="mt-3 text-sm font-bold text-violet-600 hover:text-violet-800"
+                              className="mt-3 text-sm font-bold text-[var(--dk-primary)] hover:text-[var(--dk-primary)]"
                             >
                               مشاهده محصولات
                             </Link>
@@ -672,7 +673,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                               />
                             </Link>
                           ) : config?.sidebarTitle ? (
-                            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 p-5 text-white">
+                            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[var(--dk-primary)] to-[var(--dk-primary)] p-5 text-white">
                               <div className="absolute -left-6 -top-6 h-24 w-24 rounded-full bg-white/10" />
 
                               <div className="relative">
@@ -703,7 +704,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                                       group flex items-center gap-2
                                       rounded-lg px-2 py-2.5 text-xs
                                       text-slate-600 transition
-                                      hover:bg-violet-50 hover:text-violet-700
+                                      hover:bg-[color-mix(in_srgb,var(--dk-primary)_6%,white)] hover:text-[var(--dk-primary)]
                                     "
                                   >
                                     <Icon
@@ -746,7 +747,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                 ) : isBrandsTab ? (
                   <div>
                     <div className="mb-6">
-                      <p className="mb-1 text-xs font-medium text-violet-600">
+                      <p className="mb-1 text-xs font-medium text-[var(--dk-primary)]0">
                         برندهای فروشگاه
                       </p>
                       <h3 className="text-lg font-extrabold text-slate-900">
@@ -768,7 +769,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                               group flex min-w-0 items-center gap-3
                               rounded-xl border border-slate-100
                               bg-white p-3 transition duration-200
-                              hover:border-violet-200 hover:bg-violet-50/50
+                              hover:border-[color-mix(in_srgb,var(--dk-primary)_25%,white)] hover:bg-[color-mix(in_srgb,var(--dk-primary)_6%,white)]
                               hover:shadow-sm
                             "
                           >
@@ -780,12 +781,12 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                                 className="h-10 w-10 shrink-0 rounded-lg object-contain"
                               />
                             ) : (
-                              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-violet-100 font-bold text-violet-700">
+                              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--dk-primary)_10%,white)] font-bold text-[var(--dk-primary)]">
                                 {brand.name?.[0] ?? "؟"}
                               </span>
                             )}
 
-                            <span className="min-w-0 truncate text-sm font-semibold text-slate-700 transition group-hover:text-violet-700">
+                            <span className="min-w-0 truncate text-sm font-semibold text-slate-700 transition group-hover:text-[var(--dk-primary)]">
                               {brand.name}
                             </span>
                           </Link>
@@ -826,7 +827,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                 text-slate-600 transition hover:bg-white
                 hover:text-slate-900
                 focus-visible:outline-none focus-visible:ring-2
-                focus-visible:ring-violet-500
+                focus-visible:ring-focus-visible:ring-[var(--dk-primary)]
               "
             >
               بستن منو

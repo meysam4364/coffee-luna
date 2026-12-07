@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
+import { usePathname } from "next/navigation";
 
 type Message = {
   id: number;
@@ -24,6 +25,9 @@ type MessagesResponse = {
 const STORAGE_KEY = "atlas-support-chat-token";
 
 export default function SupportChatWidget() {
+    const pathname = usePathname();
+  const isCustomerPanel =
+    pathname === "/panel" || pathname.startsWith("/panel/");
   const [isOpen, setIsOpen] = useState(false);
   const [token, setToken] = useState("");
   const [visitorName, setVisitorName] = useState("");
@@ -83,7 +87,7 @@ export default function SupportChatWidget() {
   }, [token]);
 
   useEffect(() => {
-    if (!started || !token) return;
+    if (isCustomerPanel || !started || !token) return;
 
     void loadMessages();
 
@@ -92,7 +96,7 @@ export default function SupportChatWidget() {
     }, 4000);
 
     return () => window.clearInterval(timer);
-  }, [started, token, loadMessages]);
+  }, [isCustomerPanel, started, token, loadMessages]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -182,6 +186,7 @@ export default function SupportChatWidget() {
     setError("");
     lastIdRef.current = 0;
   }
+  if (isCustomerPanel) return null;
 
 
 
@@ -193,7 +198,7 @@ return (
     {isOpen && (
       <section
         aria-label="گفت‌وگوی پشتیبانی آنلاین"
-        className="support-window-enter mb-3 flex h-[min(480px,calc(100dvh-120px))] w-[min(340px,calc(100vw-24px))] flex-col overflow-hidden rounded-[22px] border border-rose-100/80 bg-white shadow-[0_15px_50px_rgba(136,45,70,0.20)]"
+        className="support-window-enter mb-3 flex h-[min(480px,calc(100dvh-120px))] w-[min(340px,calc(100vw-24px))] flex-col overflow-hidden rounded-[22px] border border-[color-mix(in_srgb,var(--dk-primary)_20%,white)] bg-white shadow-[0_15px_50px_color-mix(in_srgb,var(--dk-primary)_20%,transparent)]"
       >
         {/* Header */}
         <header className="relative flex items-center justify-between overflow-hidden support-chat-header-gradient px-4 py-3 text-white">
@@ -236,10 +241,10 @@ return (
           /* Start conversation */
           <form
             onSubmit={startConversation}
-            className="flex flex-1 flex-col justify-center gap-3 overflow-y-auto bg-gradient-to-b from-[#fff9fb] to-white p-4"
+            className="flex flex-1 flex-col justify-center gap-3 overflow-y-auto bg-gradient-to-b from-[color-mix(in_srgb,var(--dk-primary)_4%,white)] to-white p-4"
           >
             <div className="text-center">
-              <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-100 to-pink-200 text-2xl text-rose-600 shadow-sm">
+              <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--dk-primary)_10%,white)] text-2xl text-[var(--dk-primary)] shadow-sm">
                 ♡
               </div>
 
@@ -265,7 +270,7 @@ return (
                 }
                 placeholder="نام شما"
                 autoComplete="name"
-                className="rounded-xl border border-rose-100 bg-white px-3 py-2.5 text-sm outline-none transition placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+                className="rounded-xl border border-[var(--dk-border)] bg-white px-3 py-2.5 text-sm outline-none transition placeholder:text-gray-400 focus:border-[var(--dk-primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--dk-primary)_15%,white)]"
               />
             </label>
 
@@ -282,14 +287,14 @@ return (
                   setVisitorPhone(event.target.value)
                 }
                 placeholder="مثلاً 09123456789"
-                className="rounded-xl border border-rose-100 bg-white px-3 py-2.5 text-sm outline-none transition placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+                className="rounded-xl border border-[var(--dk-border)] bg-white px-3 py-2.5 text-sm outline-none transition placeholder:text-gray-400 focus:border-[var(--dk-primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--dk-primary)_15%,white)]"
               />
             </label>
 
             {error && (
               <p
                 role="alert"
-                className="rounded-lg border border-red-100 bg-red-50 p-2 text-xs leading-5 text-red-600"
+                className="rounded-lg border border-[color-mix(in_srgb,var(--dk-error)_20%,white)] bg-[color-mix(in_srgb,var(--dk-error)_6%,white)] p-2 text-xs leading-5 text-[var(--dk-error)]"
               >
                 {error}
               </p>
@@ -298,7 +303,7 @@ return (
             <button
               type="submit"
               disabled={loading}
-              className="rounded-xl bg-gradient-to-l from-rose-600 to-red-500 px-3 py-3 text-sm font-bold text-white shadow-md shadow-rose-200/60 transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-xl bg-[var(--dk-primary)] px-3 py-3 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "در حال اتصال..." : "شروع گفت‌وگو"}
             </button>
@@ -312,10 +317,10 @@ return (
             {/* Messages */}
             <div
               aria-live="polite"
-              className="flex-1 space-y-3 overflow-y-auto bg-gradient-to-b from-[#fff8fa] to-[#fff1f4] p-3"
+              className="flex-1 space-y-3 overflow-y-auto bg-gradient-to-b from-[color-mix(in_srgb,var(--dk-primary)_4%,white)] to-[color-mix(in_srgb,var(--dk-primary)_7%,white)] p-3"
             >
-              <div className="rounded-xl rounded-tr-md border border-rose-100 bg-white p-3 text-xs leading-6 text-gray-600 shadow-sm">
-                <div className="mb-1.5 flex items-center gap-2 font-bold text-rose-600">
+              <div className="rounded-xl rounded-tr-md border border-[var(--dk-border)] bg-white p-3 text-xs leading-6 text-gray-600 shadow-sm">
+                <div className="mb-1.5 flex items-center gap-2 font-bold text-[var(--dk-primary)]">
                   <span className="text-base">♡</span>
                   پشتیبانی فروشگاه
                 </div>
@@ -341,8 +346,8 @@ return (
                     <div
                       className={`max-w-[88%] rounded-xl px-3 py-2 ${
                         fromVisitor
-                          ? "rounded-br-md support-chat-gradient text-white shadow-sm shadow-rose-200/50"
-                          : "rounded-bl-md border border-rose-100 bg-white text-gray-800"
+                          ? "rounded-br-md support-chat-gradient text-white shadow-sm "
+                          : "rounded-bl-md border border-[var(--dk-border)] bg-white text-gray-800"
                       }`}
                     >
                       <p className="whitespace-pre-wrap break-words text-xs leading-6">
@@ -380,12 +385,12 @@ return (
             {/* Message form */}
             <form
               onSubmit={sendMessage}
-              className="border-t border-rose-100 bg-white p-3"
+              className="border-t border-[var(--dk-border)] bg-white p-3"
             >
               {error && (
                 <p
                   role="alert"
-                  className="mb-2 rounded-lg bg-red-50 p-2 text-[11px] leading-5 text-red-600"
+                  className="mb-2 rounded-lg bg-[color-mix(in_srgb,var(--dk-error)_6%,white)] p-2 text-[11px] leading-5 text-[var(--dk-error)]"
                 >
                   {error}
                 </p>
@@ -414,7 +419,7 @@ return (
                   }
                   placeholder="پیام خود را بنویسید..."
                   aria-label="متن پیام"
-                  className="max-h-24 min-h-10 flex-1 resize-y rounded-xl border border-rose-100 bg-[#fffafb] px-3 py-2.5 text-xs text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-rose-400 focus:bg-white focus:ring-2 focus:ring-rose-100 disabled:bg-gray-100"
+                  className="max-h-24 min-h-10 flex-1 resize-y rounded-xl border border-[var(--dk-border)] bg-[var(--dk-card)] px-3 py-2.5 text-xs text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[var(--dk-primary)] focus:bg-white focus:ring-2 focus:ring-[color-mix(in_srgb,var(--dk-primary)_15%,white)] disabled:bg-gray-100"
                 />
 
                 <button
@@ -425,13 +430,13 @@ return (
                     conversationStatus !== "OPEN"
                   }
                   aria-label="ارسال پیام"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl support-chat-gradient text-lg text-white shadow-md shadow-rose-300/40 transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl support-chat-gradient text-lg text-white shadow-md  transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   ↑
                 </button>
               </div>
 
-              <div className="mt-3 flex items-center justify-between border-t border-rose-50 pt-2">
+              <div className="mt-3 flex items-center justify-between border-t border-[var(--dk-border)] pt-2">
                 <span className="flex items-center gap-1.5 text-[10px] text-gray-400">
                   <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
                   پشتیبانی آنلاین فروشگاه
@@ -440,7 +445,7 @@ return (
                 <button
                   type="button"
                   onClick={newConversation}
-                  className="text-[11px] font-semibold text-rose-600 transition hover:text-red-600 hover:underline"
+                  className="text-[11px] font-semibold text-[var(--dk-primary)] transition hover:text-[var(--dk-primary)] hover:underline"
                 >
                   گفت‌وگوی جدید
                 </button>
@@ -461,11 +466,11 @@ return (
           : "باز کردن پشتیبانی آنلاین"
       }
       aria-expanded={isOpen}
-      className="group relative ml-auto flex h-[58px] w-[58px] items-center justify-center rounded-full border-[3px] border-white support-chat-gradient support-chat-shadow text-white shadow-[0_8px_25px_rgba(190,55,90,0.35)] transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_30px_rgba(190,55,90,0.45)] focus:outline-none focus:ring-4 focus:ring-rose-200 active:scale-95"
+      className="group relative ml-auto flex h-[58px] w-[58px] items-center justify-center rounded-full border-[3px] border-white support-chat-gradient support-chat-shadow text-white  transition-all duration-300 hover:-translate-y-1 hover:scale-105  focus:outline-none focus:ring-4 focus:ring-[color-mix(in_srgb,var(--dk-primary)_25%,white)] active:scale-95"
     >
       {!isOpen && (
         <span
-          className="support-pulse pointer-events-none absolute inset-0 rounded-full border-2 border-rose-500"
+          className="support-pulse pointer-events-none absolute inset-0 rounded-full border-2 border-[var(--dk-primary)]"
           aria-hidden="true"
         />
       )}
@@ -496,7 +501,7 @@ return (
         <>
           <span className="support-online-pulse absolute right-0.5 top-0.5 h-3 w-3 rounded-full border-2 border-white bg-green-500" />
 
-          <span className="absolute -top-2 right-[66px] whitespace-nowrap rounded-full border border-rose-100 bg-white px-2.5 py-1 text-[10px] font-bold text-rose-600 opacity-0 shadow-lg transition-all duration-300 group-hover:opacity-100">
+          <span className="absolute -top-2 right-[66px] whitespace-nowrap rounded-full border border-[var(--dk-border)] bg-white px-2.5 py-1 text-[10px] font-bold text-[var(--dk-primary)] opacity-0 shadow-lg transition-all duration-300 group-hover:opacity-100">
             چطور می‌تونیم کمکتون کنیم؟
           </span>
         </>

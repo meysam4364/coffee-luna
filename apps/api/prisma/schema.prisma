@@ -1322,7 +1322,7 @@ model SizeGuide {
   id        Int      @id @default(autoincrement())
   productId Int      @unique
 
-  title     String   @default("راهنمای سایزبندی")
+  title     String   @default("جدول راهنما")
   columns   Json     @default("[]")
   rows      Json     @default("[]")
   isActive  Boolean  @default(true)
